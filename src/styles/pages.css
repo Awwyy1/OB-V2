@@ -28,7 +28,8 @@
 .windows:not(.has-open) li:is(:hover, :focus-within) { flex-grow: 2.2; }
 
 /* One service: its window is wide open and its neighbours stand beside it. */
-.is-service .head { padding: clamp(104px, 14svh, 160px) 0 0; }
+.is-service .head { padding: clamp(84px, 10.5svh, 124px) 0 0; }
+.is-service .back { grid-column: 1 / -1; }
 .is-service h1 { font-size: min(5.8vw, 12svh); }
 .is-service .head p { font-size: clamp(17px, 1.35vw, 21px); }
 .has-open { margin-top: 3.4svh; }
@@ -73,8 +74,7 @@
 /* Article: made for reading. */
 .article { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--between); padding: 0 var(--edge) var(--gap); }
 .article > header { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-top: clamp(120px, 10vw, 168px); }
-.article-kind { grid-column: 1 / -1; }
-.article-kind a { text-underline-offset: 0.3em; }
+.article-kind { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
 .article-kind .tag { margin-left: 10px; }
 .article h1 { grid-column: 1 / -1; margin-top: 16px; font-size: clamp(48px, 7.4vw, 128px); }
 .article-summary { grid-column: 2; max-width: 26em; margin-top: clamp(20px, 2vw, 34px); font-size: clamp(21px, 1.9vw, 30px); line-height: 1.4; }
@@ -165,7 +165,8 @@
   .motion.can-watch .is-open .window { clip-path: inset(0); }
 
   .facade.is-service { padding-bottom: 8px; }
-  .is-service .head { display: block; padding: 104px var(--edge) 0; }
+  .is-service .head { display: block; padding: 76px var(--edge) 0; }
+  .is-service h1 { margin-top: 8px; }
   .is-service h1 { font-size: 13.4vw; }
   .is-service .head p { margin-top: 20px; font-size: 18px; }
   .windows.has-open { grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
@@ -179,7 +180,8 @@
   .people .person h2 { font-size: 38px; }
 
   .article, .article > header { display: block; }
-  .article > header { padding-top: 104px; }
+  .article > header { padding-top: 76px; }
+  .article-kind { display: flex; justify-content: space-between; gap: 16px; }
   .article h1 { font-size: min(13.4vw, 84px); overflow-wrap: break-word; }
   .article-cover { aspect-ratio: 1; max-height: none; }
   .measures, .prose, .sources { max-width: 40em; }

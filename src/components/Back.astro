@@ -1,0 +1,6 @@
+---
+/** The way back to a list, at the top of a page. It returns to the same place in the list when that is one step behind. */
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<a class="back" href={href} data-back><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 6H1.5M6.5 1l-5 5 5 5" /></svg><span><slot /></span></a>

@@ -39,7 +39,7 @@ function nameWindows(doc: Document, visible?: (el: HTMLElement) => boolean) {
 }
 
 let id: string | undefined;
-let cameFromList = false;
+let previous: string | undefined;
 
 document.addEventListener('astro:before-preparation', (event) => {
   const { from, to, direction, sourceElement } = event as Prepare;
@@ -47,7 +47,8 @@ document.addEventListener('astro:before-preparation', (event) => {
   document.querySelectorAll('[data-going]').forEach((link) => link.removeAttribute('data-going'));
   sourceElement?.closest('a')?.setAttribute('data-going', '');
   id = direction === 'back' ? (projectOf(from) ?? projectOf(to)) : (projectOf(to) ?? projectOf(from));
-  cameFromList = !projectOf(from);
+  // After the browser's own Back button, the page one step behind is not known.
+  previous = direction === 'back' ? undefined : from.pathname;
   const photo = photoOf(document, id);
   if (photo && inView(photo)) photo.style.viewTransitionName = 'photo';
   else id = undefined;
@@ -73,10 +74,11 @@ document.addEventListener('astro:before-swap', (event) => {
   });
 });
 
-// "Back to our work" plays the same movement in reverse when the list is one step behind.
+// A link back to a list plays the same movement in reverse when that list is one step behind,
+// so the reader returns to the same place in it. Otherwise it opens the list as any link does.
 document.addEventListener('click', (event) => {
-  const link = (event.target as Element).closest?.('[data-back]');
-  if (!link || !cameFromList || event.metaKey || event.ctrlKey) return;
+  const link = (event.target as Element).closest?.<HTMLAnchorElement>('[data-back]');
+  if (!link || link.pathname !== previous || event.metaKey || event.ctrlKey) return;
   event.preventDefault();
   event.stopPropagation();
   history.back();

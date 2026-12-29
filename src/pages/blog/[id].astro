@@ -2,6 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Back from '../../components/Back.astro';
 import Brand from '../../components/Brand.astro';
 import Close from '../../components/Close.astro';
 import Tag from '../../components/Tag.astro';
@@ -39,7 +40,7 @@ const article = {
   <Brand />
   <article class="article">
     <header>
-      <p class="article-kind"><a href="/blog">Blog</a>, {data.category.toLowerCase()} {data.draft && <Tag>Draft</Tag>}</p>
+      <div class="article-kind"><Back href="/blog">Back to the blog</Back><p>{data.category} {data.draft && <Tag>Draft</Tag>}</p></div>
       <h1>{data.title}</h1>
       <p class="article-summary">{data.summary}</p>
     </header>

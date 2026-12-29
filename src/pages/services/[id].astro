@@ -1,6 +1,7 @@
 ---
 import { getEntry, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Back from '../../components/Back.astro';
 import Brand from '../../components/Brand.astro';
 import Contact from '../../components/Contact.astro';
 import Facade from '../../components/Facade.astro';
@@ -24,6 +25,7 @@ const article = data.article && (await getPosts()).some((post) => post.id === da
   <Brand />
   <section class="facade is-service" aria-labelledby="service-title">
     <div class="head">
+      <Back href="/services">Back to all services</Back>
       <h1 id="service-title">{data.name}</h1>
       <p>{data.intro}</p>
     </div>

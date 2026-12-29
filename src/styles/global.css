@@ -43,6 +43,11 @@ a[data-going]:not(.menu a), a[data-going] .name { text-decoration: underline; te
 .button:hover { background: var(--ink); color: var(--paper); }
 .plain { text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
 .plain:hover { text-decoration-thickness: 3px; }
+.back { display: inline-flex; align-items: center; justify-self: start; gap: 12px; min-height: 44px; text-decoration: none; }
+.back span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.back svg { flex: none; transition: transform 0.5s var(--ease); }
+.back:hover svg { transform: translateX(-6px); }
+.back:hover span { text-decoration-thickness: 3px; }
 .tag { display: inline-block; padding: 1px 8px 2px; border: 1px solid; font: 500 14px/1.4 var(--font-text); letter-spacing: 0; }
 
 /* Menu button: a block of door colour in the corner, on every page. */
