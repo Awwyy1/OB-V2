@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Three first screens for comparison: open with #a, #b or #c. Stock photos: Pexels 7245310, 20468652, 5994408. -->
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Imbue:opsz,wght@10..100,300..600&family=Mona+Sans:wdth,wght@75..125,300..700&family=Hanken+Grotesk:wght@400..600&display=block">
+<style>
+*{box-sizing:border-box;margin:0}body{font:500 17px/1.4 'Hanken Grotesk';height:100vh;overflow:hidden;position:relative}
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;height:84px;padding:0 44px;gap:38px}
+.brand{font-size:25px;margin-right:auto;white-space:nowrap}
+.menu{display:flex;align-items:center;gap:12px}.menu i{width:15px;height:22px;border:1.6px solid currentColor;position:relative}.menu i:after{content:'';position:absolute;left:0;right:0;top:9px;border-top:1.6px solid}
+.film{position:absolute;overflow:hidden}.film img{position:absolute;display:block}
+h1{font-weight:400;position:absolute;z-index:2}h1 span{display:block;white-space:nowrap}
+.go{display:inline-block;padding:17px 26px 18px;white-space:nowrap}
+.act{position:absolute;z-index:3;display:flex;gap:30px;align-items:center}
+.pause{position:absolute;z-index:3;font-size:15px;display:flex;gap:10px;align-items:center}.pause:before{content:'';width:9px;height:12px;border-inline:3px solid}
+/* A: light, film above, tall narrow letters below */
+.a{background:#fff;color:#12130f}.a .brand,.a h1{font-family:Imbue;font-variation-settings:'opsz' 100}.a .brand{font-size:38px;letter-spacing:-.01em}
+.a .film{inset:84px 0 auto;height:462px}.a .film img{width:100%;top:-668px;filter:contrast(1.04) saturate(.8)}
+.a h1{left:40px;bottom:6px;font-size:206px;line-height:.835;letter-spacing:-.032em}
+.a .go{background:#12382b;color:#fff;padding:12px 20px 13px}.a .pause{right:44px;top:506px;color:#fff;background:#12130f;padding:7px 13px}.a .act{display:none}
+/* B: dark, film to every edge, wide letters */
+.b{background:#0c0a09;color:#fff}.b .brand,.b h1{font-family:'Mona Sans';font-stretch:125%}.b .brand{font-weight:600;letter-spacing:-.02em;font-size:22px}
+.b .film{inset:0}.b .film img{width:104%;left:-2%;top:-52px;filter:brightness(.86) contrast(1.14) saturate(.92)}
+.b .film:after{content:'';position:absolute;inset:0;background:linear-gradient(#0c0a09b8,#0c0a0900 22%,#0c0a0900 48%,#0c0a09e0 90%)}
+.b h1{left:44px;bottom:44px;font-weight:500;font-size:70px;line-height:1.04;letter-spacing:-.042em}
+.b header .go{display:none}.b .act{right:44px;bottom:52px}.b .go{background:#fff;color:#0c0a09}.b .pause{right:44px;bottom:128px}
+/* C: door colour, film seen through a tall opening */
+.c{background:#5a0d13;color:#fff}.c .brand,.c h1{font-family:Gloock}.c .brand{font-size:27px}
+.c .film{top:0;bottom:0;left:812px;width:474px}.c .film img{width:880px;left:-240px;top:-258px;filter:saturate(.82) contrast(1.06) brightness(.94) hue-rotate(-3deg)}
+.c h1{left:44px;bottom:142px;font-size:103px;line-height:.98;letter-spacing:-.028em}
+.c header{padding-right:0}.c header nav{display:block;position:absolute;right:32px;top:30px}.c .hidec{display:none}
+.c header .go{display:none}.c .act{left:48px;bottom:48px}.c .go{background:#fff;color:#5a0d13}.c .pause{right:32px;bottom:44px;flex-direction:column;gap:8px}
+nav{display:contents}
+@media(max-width:700px){
+header{height:64px;padding:0 20px;gap:20px}.hidem{display:none!important}.brand{font-size:21px}.act{gap:22px}.go{padding:15px 21px 16px}
+.a .brand{font-size:31px}.a .film{top:64px;height:372px}.a .film img{width:620px;left:-128px;top:-360px}.a h1{left:18px;bottom:104px;font-size:86px;line-height:.84}.a .act{display:flex;left:20px;bottom:26px}.a .act .go{padding:15px 21px 16px}.a .pause{right:0;top:404px;font-size:13px}
+.b .brand{font-size:18px}.b .film img{width:930px;left:-262px;top:-60px}.b h1{left:20px;bottom:118px;font-size:39px;line-height:1.06}.b .act{left:20px;right:auto;bottom:34px}.b .pause{right:20px;bottom:128px;font-size:0}.b .pause:before{height:16px;width:12px}
+.b .film:after{background:linear-gradient(#0c0a09b0,#0c0a0900 18%,#0c0a0900 50%,#0c0a09f0 84%)}
+.c .brand{font-size:22px}.c .film{left:92px;width:auto;right:0;top:64px;bottom:auto;height:392px}.c .film img{width:480px;left:-112px;top:-226px}.c h1{left:20px;bottom:116px;font-size:51px;line-height:.98}.c .act{left:20px;bottom:32px}.c .pause{left:26px;right:auto;bottom:auto;top:416px;font-size:0}.c .pause:before{height:18px;width:13px}.c header{padding-right:20px}.c header nav{position:static}
+}
+</style>
+<body><header><div class="brand">OB Solutions</div><nav><span class="hidem hidec">Our work</span><span class="go hidem">Tell us about your house</span><span class="menu"><i></i>Menu</span></nav></header>
+<div class="film"><img></div><h1></h1><div class="act"><span class="go">Tell us about your house</span><span>Our work</span></div><div class="pause">Pause film</div>
+<script>
+const k=location.hash.slice(1)||'a',m=innerWidth<700,d=document,t={a:m?['We extend,','convert and','refurbish','London houses.']:['We extend, convert and','refurbish London houses.'],b:m?['We extend,','convert and','refurbish','London houses.']:['We extend, convert and','refurbish London houses.'],c:['We extend,','convert and','refurbish','London houses.']}[k];
+d.body.className=k;d.querySelector('h1').innerHTML=t.map(x=>`<span>${x}</span> `).join('');const id={a:7245310,b:20468652,c:5994408}[k];d.querySelector('img').src=`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=2880`;
+</script></body></html>
