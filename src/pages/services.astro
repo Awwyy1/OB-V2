@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Contact from '../components/Contact.astro';
+import { getServices, splitName } from '../lib/content';
+
+const services = await getServices();
+---
+<Base title="Services | OB Solutions" description="Extensions, loft conversions, full house refurbishment, kitchens and bathrooms for London houses." image={services[0]?.data.photo}>
+  <Brand />
+  <section class="facade" aria-labelledby="services-title">
+    <h1 id="services-title">What we build</h1>
+    <ul class="windows">
+      {services.map(({ id, data }, i) => (
+        <li data-raise>
+          <a href={`/services/${id}`}>
+            <span class="name">{splitName(data.name).filter(Boolean).map((part) => <span>{part} </span>)}</span>
+            <span class="window"><Image src={data.photo} alt="" widths={[600, 900, 1400]} sizes="(max-width: 700px) 100vw, 46vw" quality={74} loading={i ? 'lazy' : 'eager'} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Contact slot="after" />
+</Base>

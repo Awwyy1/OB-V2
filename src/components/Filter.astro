@@ -1,0 +1,12 @@
+---
+/** Shown only when there is a real choice. Without JavaScript everything stays visible, so it is not needed. */
+interface Props { label: string; kinds: [id: string, name: string][] }
+const { label, kinds } = Astro.props;
+---
+{kinds.length > 1 && (
+  <div class="filter" role="group" aria-label={label} data-filter>
+    <button type="button" aria-pressed="true" data-kind="">Everything</button>
+    {kinds.map(([id, name]) => <button type="button" aria-pressed="false" data-kind={id}>{name}</button>)}
+  </div>
+  <noscript><style is:inline>.filter { display: none; }</style></noscript>
+)}

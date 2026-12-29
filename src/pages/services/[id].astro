@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Brand from '../../components/Brand.astro';
+import Contact from '../../components/Contact.astro';
+import Job from '../../components/Job.astro';
+import Tag from '../../components/Tag.astro';
+import { getPosts, getProjects, getServices } from '../../lib/content';
+import { arrange } from '../../lib/wall';
+
+export async function getStaticPaths() {
+  const services = await getServices();
+  return services.map((service, i) => ({ params: { id: service.id }, props: { service, next: services[(i + 1) % services.length]! } }));
+}
+
+interface Props { service: CollectionEntry<'services'>; next: CollectionEntry<'services'> }
+const { service: { id, data }, next } = Astro.props;
+const related = (await getProjects()).filter((project) => project.data.service.id === id).slice(0, 3);
+const slots = arrange(related.map(({ data: { photos } }) => photos[0]!.src.width > photos[0]!.src.height));
+const article = data.article && (await getPosts()).some((post) => post.id === data.article!.id) ? await getEntry(data.article) : undefined;
+---
+<Base title={`${data.name} in London | OB Solutions`} description={data.intro.split('. ')[0]!.replace(/\.?$/, '.')} image={data.photo}>
+  <Brand />
+  <section class="service">
+    <div class="service-photo"><Image src={data.photo} alt={data.alt} widths={[700, 1100, 1600]} sizes="(max-width: 700px) 100vw, 46vw" quality={76} loading="eager" fetchpriority="high" /></div>
+    <div class="service-text">
+      <h1>{data.name}</h1>
+      <p>{data.intro}</p>
+    </div>
+  </section>
+  <section class="settle" aria-labelledby="settle-title">
+    <h2 id="settle-title">Settle these first</h2>
+    <dl>
+      {data.questions.map(({ question, answer }) => <div><dt>{question}</dt><dd>{answer}</dd></div>)}
+    </dl>
+    {article && (
+      <p class="settle-more"><span>From the blog</span> <a href={`/blog/${article.id}`}>{article.data.title}</a> {article.data.draft && <Tag>Draft</Tag>}</p>
+    )}
+  </section>
+  {related.length > 0 && (
+    <section class="wall related" data-first={slots[0]} aria-labelledby="related-title">
+      <h2 id="related-title" class="wall-head">From our work</h2>
+      <ul class="wall-photos">{related.map((project, i) => <Job project={project} slot={slots[i]!} />)}</ul>
+    </section>
+  )}
+  <a class="onward" href={`/services/${next.id}`}><span>Next</span> <span class="name">{next.data.name}</span></a>
+  <Contact slot="after" />
+</Base>

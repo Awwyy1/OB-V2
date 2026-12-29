@@ -4,5 +4,8 @@
   "name": "Name",
   "role": "Role",
   "portrait": "../../assets/sample/door-2.jpg",
-  "alt": "Green front door beside potted plants"
+  "alt": "Green front door beside potted plants",
+  "line": "One true sentence about this person goes here.",
+  "second": "../../assets/sample/door-2-close.jpg",
+  "secondAlt": "Closer view of the same door"
 }

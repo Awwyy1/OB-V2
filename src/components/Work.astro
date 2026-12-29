@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { getProjects } from '../lib/content';
 import Tag from './Tag.astro';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getProjects()).slice(0, 4);
 ---
-<section class="work" id="work" aria-labelledby="work-title">
+{projects.length > 0 && <section class="work" id="work" aria-labelledby="work-title">
   <h2 id="work-title">Our work</h2>
-  {projects.map(({ id, data }, i) => (
+  {projects.map(({ id, data, job }, i) => (
     <article class={`job job-${(i % 4) + 1}`}>
       <a href={`/work/${id}`}>
         <span class="photo" data-photo={id}>
@@ -15,10 +15,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         </span>
         <span class="caption">
           <span class="name">{data.title}</span>
-          <span>{data.job}{data.area && `, ${data.area}`}</span>
+          <span>{job}{data.area && `, ${data.area}`}</span>
           {data.sample && <Tag>Sample</Tag>}
         </span>
       </a>
     </article>
   ))}
-</section>
+  <p class="work-all"><a href="/work">All our work</a></p>
+</section>}

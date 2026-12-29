@@ -1,0 +1,58 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Brand from '../../components/Brand.astro';
+import Close from '../../components/Close.astro';
+import Tag from '../../components/Tag.astro';
+import { getPosts } from '../../lib/content';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, next: posts.length > 1 ? posts[(i + 1) % posts.length] : undefined } }));
+}
+
+interface Props { post: CollectionEntry<'blog'>; next?: CollectionEntry<'blog'> }
+const { post, next } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(data.date);
+const iso = data.date.toISOString().slice(0, 10);
+const cover = Astro.site && new URL((await getImage({ src: data.cover, width: 1200, height: 800, fit: 'cover', format: 'jpg' })).src, Astro.site).href;
+const article = {
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.summary,
+  articleSection: data.category,
+  datePublished: iso,
+  dateModified: iso,
+  inLanguage: 'en-GB',
+  ...(cover && { image: cover }),
+  ...(Astro.site && { mainEntityOfPage: new URL(`/blog/${post.id}`, Astro.site).href }),
+  publisher: { '@type': 'Organization', name: site.name, ...(Astro.site && { url: Astro.site.href }) },
+  citation: data.sources.map(({ url }) => url),
+};
+---
+<Base title={`${data.title} | OB Solutions`} description={data.summary} image={data.cover} type="article" data={article}>
+  <Brand />
+  <article class="article">
+    <header>
+      <p class="article-kind"><a href="/blog">Blog</a>, {data.category.toLowerCase()} {data.draft && <Tag>Draft</Tag>}</p>
+      <h1>{data.title}</h1>
+      <p class="article-summary">{data.summary}</p>
+    </header>
+    <div class="article-cover"><Image src={data.cover} alt={data.alt} widths={[800, 1300, 2000]} sizes="100vw" quality={76} loading="eager" fetchpriority="high" /></div>
+    {data.measures.length > 0 && (
+      <ul class="measures">{data.measures.map(({ figure, text }) => <li><strong>{figure}</strong> {text}</li>)}</ul>
+    )}
+    <div class="prose"><Content /></div>
+    <footer class="sources">
+      {data.sources.length > 0 && <h2>Sources</h2>}
+      {data.sources.length > 0 && <ul>{data.sources.map(({ title, url }) => <li><a href={url}>{title}</a>, {new URL(url).hostname.replace('www.', '').replace(/^gov\.uk$/, 'GOV.UK')}</li>)}</ul>}
+      <p>Checked on <time datetime={iso}>{day}</time>. This is general information and not advice about your own house. Rules change, so check with your council before you build.</p>
+    </footer>
+  </article>
+  {next && <a class="onward" href={`/blog/${next.id}`}><span>Read next</span> <span class="name">{next.data.title}</span></a>}
+  <Close slot="after" />
+</Base>

@@ -1,7 +1,11 @@
 {
   "name": "OB Solutions",
-  "phone": null,
-  "email": null,
-  "areas": null,
-  "formConnected": false
+  "phone": "",
+  "email": "",
+  "areas": "",
+  "instagram": "",
+  "registeredName": "",
+  "companyNumber": "",
+  "registeredOffice": "",
+  "vatNumber": ""
 }

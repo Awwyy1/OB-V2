@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/content';
+import Tag from './Tag.astro';
+
+interface Props { project: Project; slot: string; eager?: boolean }
+const { project: { id, data, job }, slot, eager = false } = Astro.props;
+const photo = data.photos[0]!;
+---
+<li class="hung" data-slot={slot} data-of={data.service.id} data-landscape={String(photo.src.width > photo.src.height)}>
+  <a href={`/work/${id}`}>
+    <span class="photo" data-photo={id}>
+      <Image src={photo.src} alt={photo.alt} widths={[480, 800, 1200, 1800, 2400]} sizes={slot === 'wide' ? '100vw' : '(max-width: 700px) 88vw, 54vw'} quality={74} loading={eager ? 'eager' : 'lazy'} />
+    </span>
+    <span class="caption">
+      <span class="name">{data.title}</span>
+      <span>{[job, data.area, data.year].filter(Boolean).join(', ')}</span>
+      {data.sample && <Tag>Sample</Tag>}
+    </span>
+  </a>
+</li>

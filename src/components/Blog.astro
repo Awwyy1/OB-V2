@@ -1,24 +1,22 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { getPosts } from '../lib/content';
 import Tag from './Tag.astro';
 
-const [lead, ...rest] = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
+const [lead, ...rest] = (await getPosts()).slice(0, 3);
 ---
-<section class="blog" id="blog" aria-labelledby="blog-title">
+{lead && <section class="blog" id="blog" aria-labelledby="blog-title">
   <h2 id="blog-title">Before you build</h2>
-  {lead && (
-    <article class="lead">
-      <Image src={lead.data.cover} alt={lead.data.alt} widths={[600, 1000, 1600]} sizes="(max-width: 700px) 100vw, 58vw" quality={74} />
-      <div><h3>{lead.data.title}</h3><p>{lead.data.summary}</p>{lead.data.draft && <Tag>Draft</Tag>}</div>
-    </article>
-  )}
+  <article class="lead">
+    <Image src={lead.data.cover} alt="" widths={[600, 1000, 1600]} sizes="(max-width: 700px) 100vw, 58vw" quality={74} />
+    <div><h3><a href={`/blog/${lead.id}`}>{lead.data.title}</a></h3><p>{lead.data.summary}</p>{lead.data.draft && <Tag>Draft</Tag>}</div>
+  </article>
   <div class="more">
-    {rest.map(({ data }) => (
+    {rest.map(({ id, data }) => (
       <article>
-        <Image src={data.cover} alt={data.alt} width={900} height={600} fit="cover" widths={[400, 900]} sizes="(max-width: 700px) 36vw, 17vw" quality={74} />
-        <div><h3>{data.title}</h3><p>{data.summary}</p>{data.draft && <Tag>Draft</Tag>}</div>
+        <Image src={data.cover} alt="" width={900} height={600} fit="cover" widths={[400, 900]} sizes="(max-width: 700px) 36vw, 17vw" quality={74} />
+        <div><h3><a href={`/blog/${id}`}>{data.title}</a></h3><p>{data.summary}</p>{data.draft && <Tag>Draft</Tag>}</div>
       </article>
     ))}
   </div>
-</section>
+</section>}

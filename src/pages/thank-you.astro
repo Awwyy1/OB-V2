@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Message sent | OB Solutions" description="Your message has been sent." hidden>
+  <Brand />
+  <section class="sent"><h1>Your message has been sent.</h1><p><a class="plain" href="/work">See our work</a></p></section>
+  <Footer slot="after" />
+</Base>

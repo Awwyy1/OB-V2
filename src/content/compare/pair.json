@@ -1,0 +1,9 @@
+{
+  "sample": true,
+  "show": true,
+  "title": "Before and after",
+  "before": "../../assets/sample/before-after-old.jpg",
+  "beforeAlt": "Kitchen in grey, standing in for the photo before work",
+  "after": "../../assets/sample/before-after.jpg",
+  "afterAlt": "Finished green kitchen with a stone worktop and a copper lamp"
+}

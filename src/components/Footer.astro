@@ -1,0 +1,22 @@
+---
+import { menu } from '../lib/content';
+import { site } from '../lib/site';
+
+const legal = [
+  site.registeredName && `${site.registeredName}${site.companyNumber ? `, registered in England and Wales, number ${site.companyNumber}` : ''}.`,
+  site.registeredOffice && `Registered office: ${site.registeredOffice}.`,
+  site.vatNumber && `VAT number ${site.vatNumber}.`,
+].filter(Boolean);
+---
+<footer class="footer">
+  <p class="footer-name">{site.name}</p>
+  <nav aria-label="Footer">
+    <ul>
+      {menu.map(({ label, id }) => <li><a href={`/${id}`}>{label}</a></li>)}
+      {site.instagram && <li><a href={site.instagram}>Instagram</a></li>}
+      <li><a href="/privacy">Privacy</a></li>
+    </ul>
+  </nav>
+  <p>© {new Date().getFullYear()} {site.name}</p>
+  {legal.length > 0 && <p class="footer-legal">{legal.join(' ')}</p>}
+</footer>

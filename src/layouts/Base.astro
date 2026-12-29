@@ -1,13 +1,28 @@
 ---
 import '../styles/global.css';
+import '../styles/pages.css';
 import '../styles/transitions.css';
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import Menu from '../components/Menu.astro';
 import { isPreview } from '../lib/launch-guard.mjs';
+import { site } from '../lib/site';
+import poster from '../assets/stock/film-poster.jpg';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  /** The photo shown when the page is shared. */
+  image?: ImageMetadata;
+  type?: 'website' | 'article';
+  hidden?: boolean;
+  data?: Record<string, unknown>;
+}
+const { title, description, image = poster, type = 'website', hidden = false, data } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$|^\/$/, '') || '/';
+const address = Astro.site ? new URL(path, Astro.site).href : undefined;
+const shared = Astro.site ? await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 }) : undefined;
+const sharedUrl = shared && new URL(shared.src, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -18,7 +33,19 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#5a0d13" />
-    {isPreview && <meta name="robots" content="noindex" />}
+    {(isPreview || hidden) && <meta name="robots" content="noindex" />}
+    {address && !hidden && <link rel="canonical" href={address} />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {address && <meta property="og:url" content={address} />}
+    {sharedUrl && <meta property="og:image" content={sharedUrl} />}
+    {sharedUrl && <meta property="og:image:width" content="1200" />}
+    {sharedUrl && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {data && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...data }).replaceAll('<', '\\u003c')} />}
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-text" />
     <ClientRouter fallback="swap" />
@@ -40,6 +67,7 @@ const { title, description } = Astro.props;
       import '../scripts/film';
       import '../scripts/services';
       import '../scripts/compare';
+      import '../scripts/team';
       import '../scripts/form';
     </script>
   </body>

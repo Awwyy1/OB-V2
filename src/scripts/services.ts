@@ -2,7 +2,8 @@ import { onPage } from './motion';
 
 onPage((signal) => {
   const lines = [...document.querySelectorAll<HTMLElement>('[data-service]')];
-  if (!lines.length) return;
+  const windows = [...lines, ...document.querySelectorAll<HTMLElement>('[data-raise]')];
+  if (!windows.length) return;
 
   // Wide screens: the window belongs exactly where the first part of the name ends.
   const place = () => {
@@ -20,6 +21,6 @@ onPage((signal) => {
   const watch = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) if (isIntersecting) target.classList.add('is-open');
   }, { rootMargin: '0px 0px -28% 0px', threshold: 0.2 });
-  lines.forEach((line) => watch.observe(line));
+  windows.forEach((item) => watch.observe(item));
   signal.addEventListener('abort', () => watch.disconnect());
 });

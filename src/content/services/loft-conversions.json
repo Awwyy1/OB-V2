@@ -1,0 +1,23 @@
+{
+  "order": 2,
+  "name": "Loft conversions",
+  "job": "Loft conversion",
+  "photo": "../../assets/stock/service-lofts.jpg",
+  "alt": "Bedroom under a sloping timber ceiling with an open rooflight",
+  "intro": "A loft conversion adds a floor without taking any garden. It depends on three things: headroom, the stairs, and how the new floor is carried by the walls you already have.",
+  "questions": [
+    {
+      "question": "Is there height?",
+      "answer": "Measure from the top of the ceiling joists to the underside of the ridge. The new floor and the insulation will both take some of that away."
+    },
+    {
+      "question": "Where do the stairs land?",
+      "answer": "New stairs need space on the floor below as well as in the roof. Their position often decides the whole plan, so it comes first."
+    },
+    {
+      "question": "Rooflights or a dormer?",
+      "answer": "Rooflights keep the shape of the roof. A dormer adds standing room but changes how the house looks, and the planning rules treat it differently."
+    }
+  ],
+  "article": "party-wall-notices"
+}

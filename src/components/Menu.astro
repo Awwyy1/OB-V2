@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { menu, site } from '../lib/site';
+import { menu } from '../lib/content';
+import { site, telephone } from '../lib/site';
 import work from '../assets/stock/menu-work.jpg';
 import services from '../assets/stock/menu-services.jpg';
 import team from '../assets/stock/menu-team.jpg';
@@ -24,12 +25,12 @@ const photos = { work, services, team, blog, contact } as Record<string, ImageMe
     </div>
     <nav aria-label="Main">
       <ul>
-        {menu.map(({ label, id }) => <li><a href={`/#${id}`} data-menu-link={id}>{label}</a></li>)}
+        {menu.map(({ label, id }) => <li><a href={`/${id}`} data-menu-link={id}>{label}</a></li>)}
       </ul>
     </nav>
     {(site.phone || site.email) && (
       <p class="menu-contact">
-        {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+        {site.phone && <a href={telephone(site.phone)}>{site.phone}</a>}
         {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
       </p>
     )}

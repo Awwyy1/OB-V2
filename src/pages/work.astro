@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Close from '../components/Close.astro';
+import Filter from '../components/Filter.astro';
+import Job from '../components/Job.astro';
+import { getProjects, getServices } from '../lib/content';
+import { arrange } from '../lib/wall';
+
+const projects = await getProjects();
+const kinds = (await getServices()).filter(({ id }) => projects.some(({ data }) => data.service.id === id));
+const slots = arrange(projects.map(({ data }) => data.photos[0]!.src.width > data.photos[0]!.src.height));
+---
+<Base title="Our work | OB Solutions" description="Extensions, loft conversions, refurbishments, kitchens and bathrooms by OB Solutions in London." image={projects[0]?.data.photos[0]?.src} hidden={projects.length === 0}>
+  <Brand />
+  <div class="wall" data-wall data-first={slots[0]}>
+    <header class="wall-head">
+      <h1>Our work</h1>
+      <Filter label="Type of job" kinds={kinds.map(({ id, data }) => [id, data.name])} />
+    </header>
+    <ul class="wall-photos">
+      {projects.map((project, i) => <Job project={project} slot={slots[i]!} eager={i === 0} />)}
+    </ul>
+    <p class="visually-hidden" role="status" data-filter-status></p>
+    {projects.length === 0 && <p class="nothing">There is nothing here yet.</p>}
+  </div>
+  <Close slot="after" />
+</Base>

@@ -1,14 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { getTeam } from '../lib/content';
 import Tag from './Tag.astro';
 
-const people = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const people = (await getTeam()).slice(0, 3);
 ---
-<section class="team" id="team" aria-labelledby="team-title">
+{people.length > 0 && <section class="team" id="team" aria-labelledby="team-title">
   <div class="team-head">
     <h2 id="team-title">Our team</h2>
     <p>The people you will meet at your own front door.</p>
+    <p><a class="plain" href="/team">Meet the team</a></p>
   </div>
   <ul>
     {people.map(({ data }) => (
@@ -18,4 +19,4 @@ const people = (await getCollection('team')).sort((a, b) => a.data.order - b.dat
       </li>
     ))}
   </ul>
-</section>
+</section>}

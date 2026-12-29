@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+
+const company = site.registeredName ?? site.name;
+---
+<Base title="Privacy | OB Solutions" description="What OB Solutions does with the details you send through this website.">
+  <Brand />
+  <article class="article plain-page">
+    <header><h1>Privacy</h1><p class="article-summary">What we do with the details you send us, in plain words.</p></header>
+    <div class="prose">
+      <h2>Who we are</h2>
+      <p>{company} is responsible for the personal information collected through this website.{site.registeredOffice && ` Our registered office is ${site.registeredOffice}.`} {site.email ? <>You can write to us at <a href={`mailto:${site.email}`}>{site.email}</a>.</> : <>You can reach us through the <a href="/contact">contact form</a>.</>}</p>
+      <h2>What we collect</h2>
+      <p>When you use the contact form, we receive your name, the phone number or email address you give, your message, and any photos you add. Photos can show the inside of your home and can hold a location. Our form makes the photos smaller before they are sent, and this normally removes the location.</p>
+      <p>The company that hosts this website also keeps technical records of visits, such as IP addresses, to keep the site running and safe.</p>
+      <h2>Why we use it</h2>
+      <p>We use your details to answer you and, if you ask, to prepare a price for the work. The law calls this taking steps at your request before a contract. We also have a legitimate interest in replying to people who write to us and in protecting the form from abuse.</p>
+      <h2>Who else handles it</h2>
+      <p>Vercel hosts this website and passes the form on. Resend delivers it to us as an email. They act on our behalf and may process information outside the United Kingdom, under the safeguards that UK data protection law requires. We do not sell your details or use them for advertising.</p>
+      <h2>How long we keep it</h2>
+      <p>We keep your message for as long as we need it to deal with your enquiry. If we work together, we keep what belongs to the job for as long as the contract and our legal duties require. After that we delete it.</p>
+      <h2>Your rights</h2>
+      <p>You can ask us for a copy of your information, and ask us to correct it, delete it, stop using it or pass it on. If you are unhappy with our answer, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
+      <h2>Cookies</h2>
+      <p>This website does not set cookies for visitors and does not track you. That is why there is no cookie banner.</p>
+    </div>
+  </article>
+  <Footer slot="after" />
+</Base>

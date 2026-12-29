@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Close from '../components/Close.astro';
+import Filter from '../components/Filter.astro';
+import Tag from '../components/Tag.astro';
+import { getPosts } from '../lib/content';
+import { postSlot } from '../lib/wall';
+
+const posts = await getPosts();
+const categories = [...new Set(posts.map(({ data }) => data.category))];
+---
+<Base title="Blog: before you build | OB Solutions" description="Planning permission, party walls and building regulations, explained for people who own a house in London." image={posts[0]?.data.cover} hidden={posts.length === 0}>
+  <Brand />
+  <div class="magazine" data-wall>
+    <header>
+      <h1>Before you build</h1>
+      <Filter label="Subject" kinds={categories.map((name) => [name, name])} />
+    </header>
+    <ul>
+      {posts.map(({ id, data }, i) => (
+        <li class="post" data-slot={postSlot(i)} data-of={data.category}>
+          <a href={`/blog/${id}`}>
+            <span class="photo"><Image src={data.cover} alt="" widths={[600, 1000, 1600, 2000]} sizes={i ? '(max-width: 700px) 60vw, 34vw' : '100vw'} quality={74} loading={i ? 'lazy' : 'eager'} /></span>
+            <span class="post-text">
+              <span class="name">{data.title}</span>
+              <span class="post-summary">{data.summary}</span>
+              <span class="post-kind">{data.category} {data.draft && <Tag>Draft</Tag>}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="visually-hidden" role="status" data-filter-status></p>
+    {posts.length === 0 && <p class="nothing">There is nothing here yet.</p>}
+  </div>
+  <Close slot="after" />
+</Base>

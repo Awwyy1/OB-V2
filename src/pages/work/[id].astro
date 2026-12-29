@@ -1,39 +1,39 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
+import Brand from '../../components/Brand.astro';
 import Tag from '../../components/Tag.astro';
-import { site } from '../../lib/site';
+import { getProjects, paragraphs, type Project } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  const projects = await getProjects();
   return projects.map((project, i) => ({ params: { id: project.id }, props: { project, next: projects[(i + 1) % projects.length]! } }));
 }
 
-interface Props { project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'> }
-const { project: { id, data }, next } = Astro.props;
+interface Props { project: Project; next: Project }
+const { project: { id, data, job }, next } = Astro.props;
 const [first, ...photos] = data.photos;
-const facts = [['Job', data.job], ['House', data.house], ['Area', data.area], ['Year', data.year]].filter(([, value]) => value);
+const facts = [['Job', job], ['House', data.house], ['Area', data.area], ['Year', data.year]].filter(([, value]) => value);
 ---
-<Base title={`${data.title} | OB Solutions`} description={`${data.job} by OB Solutions.`}>
+<Base title={`${data.title} | OB Solutions`} description={`${[job, data.area && `in ${data.area}`].filter(Boolean).join(' ')} by OB Solutions, a construction company in London.`} image={first!.src}>
   <article class="project">
-    <a class="brand project-brand" href="/">{site.name}</a>
+    <Brand />
     <div class="project-photo" data-photo={id}>
       <Image src={first!.src} alt={first!.alt} widths={[800, 1200, 1800, 2400]} sizes="100vw" quality={76} loading="eager" fetchpriority="high" />
     </div>
     <div class="project-text">
       <h1>{data.title}</h1>
       <dl>{facts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
-      <div class="story">{data.sample && <p><Tag>Sample</Tag></p>}{data.story.map((text) => <p>{text}</p>)}<p><a class="plain" href="/#work" data-back>Back to our work</a></p></div>
+      <div class="story">{data.sample && <p><Tag>Sample</Tag></p>}{paragraphs(data.story).map((text) => <p>{text}</p>)}<p><a class="plain" href="/work" data-back>Back to our work</a></p></div>
     </div>
     <div class="project-photos">
       {photos.map(({ src, alt }) => <Image src={src} alt={alt} widths={[600, 1000, 1600]} sizes="(max-width: 700px) 100vw, 60vw" quality={74} />)}
     </div>
   </article>
-  <a class="next" href={`/work/${next.id}`}>
+  {next.id !== id && <a class="next" href={`/work/${next.id}`}>
     <span class="caption"><span>Next project</span><span class="name">{next.data.title}</span>{next.data.sample && <Tag>Sample</Tag>}</span>
     <span class="photo" data-photo={next.id}><Image src={next.data.photos[0]!.src} alt={next.data.photos[0]!.alt} widths={[480, 800, 1200]} sizes="(max-width: 700px) 80vw, 42vw" quality={74} /></span>
-  </a>
+  </a>}
   <Contact slot="after" />
 </Base>

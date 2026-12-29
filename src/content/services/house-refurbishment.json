@@ -1,0 +1,23 @@
+{
+  "order": 3,
+  "name": "Full house refurbishment",
+  "job": "Full refurbishment",
+  "photo": "../../assets/stock/service-refurbishment.jpg",
+  "alt": "Pale painted staircase and an open door leading to a green room",
+  "intro": "A full refurbishment takes a house back to what is sound and builds up from there. Most of the work ends up behind the plaster, which is why the order matters so much.",
+  "questions": [
+    {
+      "question": "What stays?",
+      "answer": "Cornices, floorboards, doors and fireplaces are easier to protect than to replace. List what you want to keep before anything is taken out."
+    },
+    {
+      "question": "What is hidden?",
+      "answer": "Wiring, pipework, damp and structure are best looked at while the walls are open. It costs far more to go back for them later."
+    },
+    {
+      "question": "All at once?",
+      "answer": "Doing the whole house together is quicker than room by room, but you need somewhere else to live. Doing it in stages takes longer and means dust for longer."
+    }
+  ],
+  "article": "building-regulations"
+}

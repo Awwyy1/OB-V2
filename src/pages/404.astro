@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import door from '../assets/stock/menu-team.jpg';
+---
+<Base title="Page not found | OB Solutions" description="There is no page at this address." hidden>
+  <Brand />
+  <section class="lost">
+    <div class="lost-door"><Image src={door} alt="A closed grey front door between boxes of daffodils" widths={[600, 900, 1400]} sizes="(max-width: 700px) 70vw, 33vw" quality={76} loading="eager" /></div>
+    <div class="lost-text">
+      <h1>Nobody lives at this address.</h1>
+      <p>The page has moved, or the link was not quite right.</p>
+      <p><a class="plain" href="/">Home</a> <a class="plain" href="/work">Our work</a> <a class="plain" href="/contact">Contact</a></p>
+    </div>
+  </section>
+</Base>

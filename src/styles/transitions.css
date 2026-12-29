@@ -17,6 +17,11 @@
 [data-move='wipe']::view-transition-old(root) { animation: hold 0.65s both; }
 [data-move='wipe']::view-transition-new(root) { animation: raise 0.65s var(--ease) both; mix-blend-mode: normal; }
 
+/* Chosen from the menu: the page comes back down over the room behind it. */
+[data-move='sash']::view-transition-old(root) { animation: hold 0.75s both; }
+[data-move='sash']::view-transition-new(root) { animation: lower 0.75s var(--ease) both; mix-blend-mode: normal; }
+
+@keyframes lower { from { transform: translateY(-100%); } }
 @keyframes leave { to { opacity: 0; } }
 @keyframes arrive { from { opacity: 0; } }
 @keyframes hold { to { opacity: 1; } }

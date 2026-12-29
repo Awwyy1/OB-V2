@@ -47,7 +47,7 @@ onPage((signal) => {
     link.addEventListener('focus', () => show(id), { signal });
   }
 
-  // On the home page the section is put in place first, then the page comes back down over the menu.
+  // The current page is put in place first, then it comes back down over the menu.
   menu.addEventListener('click', (event) => {
     const link = (event.target as Element).closest('a');
     if (!link || event.metaKey || event.ctrlKey) return;
@@ -55,11 +55,12 @@ onPage((signal) => {
     if (url.origin !== location.origin || pathOf(url) !== pathOf(location)) return;
     event.preventDefault();
     event.stopPropagation();
-    const target = url.hash ? document.querySelector<HTMLElement>(url.hash) : document.body;
+    const target = document.querySelector<HTMLElement>(url.hash || '#main');
     set(false);
     // offsetTop ignores the raised position of the page.
     scrollTo({ top: url.hash && target ? target.offsetTop : 0, behavior: 'instant' });
-    target?.querySelector<HTMLElement>('h2')?.setAttribute('tabindex', '-1');
-    target?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+    const heading = target?.querySelector<HTMLElement>('h1, h2');
+    heading?.setAttribute('tabindex', '-1');
+    heading?.focus({ preventScroll: true });
   }, { signal });
 });
