@@ -93,6 +93,10 @@
 .prose strong { font-weight: 600; }
 .prose a, .sources a, .form-note a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 :is(.prose, .sources, .form-note) a:hover { text-decoration-thickness: 3px; }
+.article-more { grid-column: 2; margin-top: clamp(36px, 4vw, 66px); font-size: 19px; }
+.article-more span { display: block; color: var(--quiet); }
+.article-more a { display: table; padding: 4px 0; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.article-more a:hover { text-decoration-thickness: 3px; }
 .sources { grid-column: 2; max-width: 40em; margin-top: clamp(44px, 4.8vw, 80px); }
 .sources h2 { margin-bottom: 18px; font-size: clamp(27px, 2.2vw, 38px); }
 .sources li + li { margin-top: 6px; }

@@ -129,6 +129,7 @@ window.CMS.init({
           photo('photo', 'Photo', 'An upright photo works best.'),
           alt(),
           { name: 'intro', label: 'Introduction', widget: 'text' },
+          { name: 'summary', label: 'Text for search engines', hint: 'Google may show this under the title. Name the service and London, in 100 to 155 characters.', widget: 'text', required: false },
           {
             name: 'questions',
             label: 'Settle these first',

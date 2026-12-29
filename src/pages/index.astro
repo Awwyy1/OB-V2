@@ -7,8 +7,9 @@ import Compare from '../components/Compare.astro';
 import Team from '../components/Team.astro';
 import Blog from '../components/Blog.astro';
 import Contact from '../components/Contact.astro';
+import { company } from '../lib/structured';
 ---
-<Base title="OB Solutions | Period house refurbishment in London" description="OB Solutions refurbishes old houses in London from the inside: plastering, decorating, joinery, kitchens and bathrooms.">
+<Base title="OB Solutions | Period house refurbishment in London" description="OB Solutions refurbishes old houses in London from the inside: plastering, decorating, joinery, kitchens and bathrooms." data={Astro.site && company(Astro.site)}>
   <Hero />
   <Work />
   <Services />

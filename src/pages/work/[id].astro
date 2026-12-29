@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
 import Brand from '../../components/Brand.astro';
 import Tag from '../../components/Tag.astro';
+import { trail } from '../../lib/structured';
 import { arrange, slotSizes } from '../../lib/wall';
 import { getProjects, paragraphs, type Project } from '../../lib/content';
 
@@ -16,9 +17,9 @@ interface Props { project: Project; next: Project }
 const { project: { id, data, job }, next } = Astro.props;
 const [first, ...photos] = data.photos;
 const slots = arrange(photos.map(({ src }) => src.width > src.height));
-const facts = [['Job', job], ['House', data.house], ['Area', data.area], ['Year', data.year]].filter(([, value]) => value);
+const facts = [['House', data.house], ['Area', data.area], ['Year', data.year]].filter(([, value]) => value);
 ---
-<Base title={`${data.title} | OB Solutions`} description={`${[job, data.area && `in ${data.area}`].filter(Boolean).join(' ')} by OB Solutions, a construction company in London.`} image={first!.src}>
+<Base title={`${data.title} | OB Solutions`} description={`${data.title}: ${[job.toLowerCase(), data.area && `in ${data.area}`].filter(Boolean).join(' ')} by OB Solutions, a construction company in London.`} image={first!.src} data={Astro.site && [trail(Astro.site, [['Our work', '/work'], [data.title, `/work/${id}`]])]}>
   <article class="project">
     <Brand />
     <div class="project-photo" data-photo={id}>
@@ -26,7 +27,7 @@ const facts = [['Job', job], ['House', data.house], ['Area', data.area], ['Year'
     </div>
     <div class="project-text">
       <h1>{data.title}</h1>
-      <dl>{facts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
+      <dl><div><dt>Job</dt><dd><a class="plain" href={`/services/${data.service.id}`}>{job}</a></dd></div>{facts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
       <div class="story">{data.sample && <p><Tag>Sample</Tag></p>}{paragraphs(data.story).map((text) => <p>{text}</p>)}<p><a class="plain" href="/work" data-back>Back to our work</a></p></div>
     </div>
     {photos.length > 0 && <ul class="hang">

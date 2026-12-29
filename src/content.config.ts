@@ -39,6 +39,8 @@ const services = defineCollection({
       photo: image(),
       alt: z.string(),
       intro: z.string(),
+      /** Shown by search engines under the title. */
+      summary: text,
       questions: z.array(z.object({ question: z.string(), answer: z.string() })),
       article: z.preprocess(blank, reference('blog').optional()),
     }),

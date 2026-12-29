@@ -16,7 +16,8 @@ interface Props {
   image?: ImageMetadata;
   type?: 'website' | 'article';
   hidden?: boolean;
-  data?: Record<string, unknown>;
+  /** Facts for search engines, each one a schema.org type. */
+  data?: Record<string, unknown>[];
 }
 const { title, description, image = poster, type = 'website', hidden = false, data } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$|^\/$/, '') || '/';
@@ -31,7 +32,10 @@ const sharedUrl = shared && new URL(shared.src, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#5a0d13" />
     {(isPreview || hidden) && <meta name="robots" content="noindex" />}
     {address && !hidden && <link rel="canonical" href={address} />}
@@ -45,7 +49,7 @@ const sharedUrl = shared && new URL(shared.src, Astro.site).href;
     {sharedUrl && <meta property="og:image:width" content="1200" />}
     {sharedUrl && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
-    {data && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...data }).replaceAll('<', '\\u003c')} />}
+    {data && data.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replaceAll('<', '\\u003c')} />}
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-text" />
     <ClientRouter fallback="swap" />

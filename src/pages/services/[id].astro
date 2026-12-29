@@ -8,6 +8,7 @@ import Facade from '../../components/Facade.astro';
 import Job from '../../components/Job.astro';
 import Tag from '../../components/Tag.astro';
 import { getPosts, getProjects, getServices } from '../../lib/content';
+import { trail } from '../../lib/structured';
 import { arrange } from '../../lib/wall';
 
 export async function getStaticPaths() {
@@ -21,7 +22,7 @@ const related = (await getProjects()).filter((project) => project.data.service.i
 const slots = arrange(related.map(({ data: { photos } }) => photos[0]!.src.width > photos[0]!.src.height));
 const article = data.article && (await getPosts()).some((post) => post.id === data.article!.id) ? await getEntry(data.article) : undefined;
 ---
-<Base title={`${data.name} in London | OB Solutions`} description={data.intro.split('. ')[0]!.replace(/\.?$/, '.')} image={data.photo}>
+<Base title={`${data.name} in London | OB Solutions`} description={data.summary ?? `${data.name} for old houses in London. ${data.intro.split('. ')[0]!.replace(/\.?$/, '.')}`} image={data.photo} data={Astro.site && [trail(Astro.site, [['Services', '/services'], [data.name, `/services/${id}`]])]}>
   <Brand />
   <section class="facade is-service" aria-labelledby="service-title">
     <div class="head">

@@ -21,6 +21,7 @@ const relative = (text) =>
     .replace(/<meta (?:property|name)="(?:og|twitter):image[^>]*>/g, '')
     .replace(/(["'(]|, |&quot;)\/_astro\//g, '$1assets/')
     .replace(/(["'(])\/film\//g, '$1film/')
+    .replace(/<link rel="(?:icon|apple-touch-icon)" href="\/(?!favicon\.svg)[^>]*>/g, '')
     .replace('href="/favicon.svg"', 'href="favicon.svg"')
     .replace('</title>', `</title><meta name="claude:search" content="${about}">`)
     .replace(/href="(\/[\w/-]*)((?:\?[^"#]*)?(?:#[\w-]*)?)"/g, (_, path, rest) => `href="${flat(path)}${rest}"`);
