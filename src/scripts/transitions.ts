@@ -6,7 +6,7 @@ import { canMove } from './motion';
  * Only the chosen photo is named: any other named photo would be lifted
  * above the page and fade on its own.
  */
-type Prepare = Event & { from: URL; to: URL; direction: string };
+type Prepare = Event & { from: URL; to: URL; direction: string; sourceElement?: Element };
 type Swap = Event & { to: URL; newDocument: Document; viewTransition: ViewTransition };
 
 const projectOf = (url: URL) => url.pathname.match(/\/work[/-]([\w-]+?)(?:\.html)?$/)?.[1];
@@ -42,7 +42,10 @@ let id: string | undefined;
 let cameFromList = false;
 
 document.addEventListener('astro:before-preparation', (event) => {
-  const { from, to, direction } = event as Prepare;
+  const { from, to, direction, sourceElement } = event as Prepare;
+  // On a slow connection the chosen link shows at once that it was pressed.
+  document.querySelectorAll('[data-going]').forEach((link) => link.removeAttribute('data-going'));
+  sourceElement?.closest('a')?.setAttribute('data-going', '');
   id = direction === 'back' ? (projectOf(from) ?? projectOf(to)) : (projectOf(to) ?? projectOf(from));
   cameFromList = !projectOf(from);
   const photo = photoOf(document, id);

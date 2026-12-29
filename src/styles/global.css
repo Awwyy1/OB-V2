@@ -31,6 +31,8 @@ p { text-wrap: pretty; }
 :is(.hero, .menu, .contact, .footer, .menu-button) :focus-visible, .menu-button:focus-visible, .film-button:focus-visible { outline-color: var(--paper); }
 .menu-button:focus-visible, .film-button:focus-visible { outline-offset: -8px; }
 main:focus { outline: 0; }
+html:has([data-going]) { cursor: progress; }
+a[data-going]:not(.menu a), a[data-going] .name { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
 
 .skip { position: fixed; z-index: 30; left: 0; top: 0; padding: 14px 20px; background: var(--paper); color: var(--ink); transform: translateY(-110%); }
 .skip:focus { transform: none; }
@@ -60,8 +62,9 @@ main:focus { outline: 0; }
 .motion.menu-open .page { transform: translateY(calc(-100lvh - 14px)); }
 .menu .brand { position: absolute; left: var(--edge); top: 29px; }
 .menu nav { position: absolute; left: var(--edge); top: 84px; bottom: 84px; display: grid; align-content: center; }
-.menu nav a { display: inline-block; font: 400 min(8.2vw, 14.2svh)/1.08 var(--font-display); letter-spacing: -0.032em; text-decoration: none; transition: transform 0.5s var(--ease); }
+.menu nav a { display: inline-block; font: 400 min(8.2vw, 14.2svh)/1.08 var(--font-display); letter-spacing: -0.032em; text-decoration: none; transition: transform 0.5s var(--ease), opacity 0.2s linear; }
 .menu nav a.is-shown { transform: translateX(0.16em); }
+.menu nav:has([data-going]) a:not([data-going]) { opacity: 0.3; }
 .menu-photos { position: absolute; left: 56.4%; width: 32.9%; top: 0; height: 100lvh; overflow: clip; }
 .menu-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .menu-contact { position: absolute; left: var(--edge); bottom: 32px; display: flex; gap: 32px; font-size: 20px; }

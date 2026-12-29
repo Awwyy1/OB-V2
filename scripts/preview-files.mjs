@@ -11,16 +11,19 @@ const to = process.argv[2];
 if (!to) throw new Error('Name the output folder.');
 
 const about =
-  'Preview of a building company website: a home page led by film and photography, a full-screen menu, and sample project pages. Deep red and white, large serif headings. Project and team entries are marked as samples.';
+  'Preview of a building company website, led by film and photography: home, our work, services, team, blog and contact. Deep red and white, large serif headings, a full-screen menu. Projects and team are marked as samples, articles as drafts.';
+
+// "/services/loft-conversions" becomes "services-loft-conversions.html".
+const flat = (path) => `${path.replace(/^\/|\/$/g, '').replaceAll('/', '-') || 'index'}.html`;
 
 const relative = (text) =>
   text
+    .replace(/<meta (?:property|name)="(?:og|twitter):image[^>]*>/g, '')
     .replace(/(["'(]|, |&quot;)\/_astro\//g, '$1assets/')
     .replace(/(["'(])\/film\//g, '$1film/')
     .replace('href="/favicon.svg"', 'href="favicon.svg"')
     .replace('</title>', `</title><meta name="claude:search" content="${about}">`)
-    .replace(/href="\/work\/([\w-]+)"/g, 'href="work-$1.html"')
-    .replace(/href="\/(#[\w-]+)?"/g, (_, hash = '') => `href="index.html${hash}"`);
+    .replace(/href="(\/[\w/-]*)((?:\?[^"#]*)?(?:#[\w-]*)?)"/g, (_, path, rest) => `href="${flat(path)}${rest}"`);
 
 // Two sizes of each photo are enough for a preview: one near 900 px, one near 1800 px.
 const near = (list, width) => list.reduce((a, b) => (Math.abs(b.w - width) < Math.abs(a.w - width) ? b : a));
@@ -44,8 +47,9 @@ await mkdir(join(to, 'assets'), { recursive: true });
 await cp(join(from, 'film'), join(to, 'film'), { recursive: true });
 await cp(join(from, 'favicon.svg'), join(to, 'favicon.svg'));
 const page = async (source, name) => writeFile(join(to, name), relative(lighter(await readFile(join(from, source), 'utf8'))));
-await page('index.html', 'index.html');
-for (const file of await readdir(join(from, 'work'))) await page(join('work', file), `work-${file}`);
+for (const file of await readdir(from, { recursive: true })) {
+  if (file.endsWith('.html') && !file.startsWith('admin')) await page(file, flat(file.slice(0, -5) === 'index' ? '' : file.slice(0, -5)));
+}
 for (const [path, name] of used) await cp(join(from, path), join(to, name));
 // Scripts and fonts keep their names, because they refer to each other.
 for (const file of await readdir(join(from, '_astro'), { recursive: true })) {

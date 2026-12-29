@@ -36,3 +36,9 @@
 @keyframes arrive { from { opacity: 0; } }
 @keyframes hold { to { opacity: 1; } }
 @keyframes raise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+/* Anyone who asks for less movement gets the next page at once. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  ::view-transition-old(*) { display: none; }
+}
