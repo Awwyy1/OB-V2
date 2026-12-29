@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import '../styles/transitions.css';
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import Menu from '../components/Menu.astro';
+import { isPreview } from '../lib/launch-guard.mjs';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#5a0d13" />
+    {isPreview && <meta name="robots" content="noindex" />}
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-text" />
+    <ClientRouter fallback="swap" />
+    <script is:inline>
+      // Set before the first paint, so the page never changes height later.
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Menu />
+    <div class="page" data-page>
+      <main id="main" tabindex="-1"><slot /></main>
+      <slot name="after" />
+    </div>
+    <script>
+      import '../scripts/transitions';
+      import '../scripts/menu';
+      import '../scripts/film';
+      import '../scripts/services';
+      import '../scripts/compare';
+      import '../scripts/form';
+    </script>
+  </body>
+</html>

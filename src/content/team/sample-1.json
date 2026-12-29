@@ -1,0 +1,8 @@
+{
+  "sample": true,
+  "order": 1,
+  "name": "Name",
+  "role": "Role",
+  "portrait": "../../assets/sample/door-1.jpg",
+  "alt": "Dark red front door in a brick wall"
+}

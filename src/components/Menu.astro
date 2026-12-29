@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { menu, site } from '../lib/site';
+import work from '../assets/stock/menu-work.jpg';
+import services from '../assets/stock/menu-services.jpg';
+import team from '../assets/stock/menu-team.jpg';
+import blog from '../assets/stock/menu-blog.jpg';
+import contact from '../assets/stock/menu-contact.jpg';
+
+const photos = { work, services, team, blog, contact } as Record<string, ImageMetadata>;
+---
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-menu-button>
+  <span class="sash" aria-hidden="true"></span><span data-menu-label>Menu</span>
+</button>
+<noscript><style>.menu-button{display:none}</style></noscript>
+
+<div class="menu" id="menu" data-menu inert>
+  <div class="menu-room">
+    <a class="brand" href="/">{site.name}</a>
+    <div class="menu-photos" aria-hidden="true">
+      {menu.map(({ id }) => (
+        <Image src={photos[id]!} alt="" widths={[480, 800, 1200]} sizes="(max-width: 700px) 62vw, 33vw" quality={72} loading="lazy" data-menu-photo={id} />
+      ))}
+    </div>
+    <nav aria-label="Main">
+      <ul>
+        {menu.map(({ label, id }) => <li><a href={`/#${id}`} data-menu-link={id}>{label}</a></li>)}
+      </ul>
+    </nav>
+    {(site.phone || site.email) && (
+      <p class="menu-contact">
+        {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+        {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+      </p>
+    )}
+  </div>
+</div>

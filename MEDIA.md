@@ -29,3 +29,9 @@ Never use these in Our work, Before and after, or Our team.
 
 With each project: the area (no street address), type of house, what was done, the year.
 Ask clients and team members for permission before their homes and faces go on the site.
+
+## Stand-ins used now
+
+All photos in `src/assets` come from Pexels.
+The opening film is not footage yet: it is a slow camera move made from the Pexels photo 5994408. Replace `public/film/film-wide.mp4`,
+`public/film/film-tall.mp4` and `src/assets/stock/film-poster.jpg` together, so the still picture matches the first frame.

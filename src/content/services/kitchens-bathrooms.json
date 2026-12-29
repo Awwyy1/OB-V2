@@ -1,0 +1,9 @@
+{
+  "sample": false,
+  "order": 4,
+  "name": [
+    "Kitchens",
+    "and bathrooms"
+  ],
+  "photo": "../../assets/stock/service-kitchens-bathrooms.jpg"
+}

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import Services from '../components/Services.astro';
+import Compare from '../components/Compare.astro';
+import Team from '../components/Team.astro';
+import Blog from '../components/Blog.astro';
+import Contact from '../components/Contact.astro';
+---
+<Base title="OB Solutions | Building work on London houses" description="OB Solutions is a construction company in London. Extensions, loft conversions, full house refurbishment, kitchens and bathrooms.">
+  <Hero />
+  <section class="statement">
+    <p class="statement-line">The best extension looks as if the house always had it.</p>
+    <p class="statement-text">OB Solutions is a construction company in London. We work on houses: extensions, loft conversions, full refurbishments, kitchens and bathrooms.</p>
+  </section>
+  <Work />
+  <Services />
+  <Compare />
+  <Team />
+  <Blog />
+  <Contact slot="after" />
+</Base>

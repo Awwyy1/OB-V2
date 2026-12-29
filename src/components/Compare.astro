@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/sample/before-after.jpg';
+import Tag from './Tag.astro';
+
+// Until the owner's own pair arrives, one stock photo stands in for both sides.
+const props = { src: photo, widths: [800, 1400, 2000], sizes: '100vw', quality: 74 };
+---
+<section class="compare" aria-labelledby="compare-title">
+  <div class="compare-head">
+    <h2 id="compare-title">Before and after</h2>
+    <p>Drag the frame<span class="keys">, or use the arrow keys</span>.</p>
+  </div>
+  <div class="compare-view" data-compare>
+    <Image {...props} alt="Sample of the finished side: a kitchen with green cabinets and a brick wall" draggable="false" />
+    <div class="compare-before"><Image {...props} alt="Sample of the earlier side: the same photo without colour" draggable="false" /></div>
+    <span class="compare-word is-before" aria-hidden="true">Before</span>
+    <span class="compare-word is-after" aria-hidden="true">After</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Show more of the before photo" data-compare-range />
+    <span class="compare-frame" aria-hidden="true"><i></i></span>
+  </div>
+  <p class="compare-note"><Tag>Sample</Tag> One stock photo shown twice, with the colour removed on the left.</p>
+</section>

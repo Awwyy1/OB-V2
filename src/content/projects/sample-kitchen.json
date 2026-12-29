@@ -1,0 +1,24 @@
+{
+  "sample": true,
+  "order": 2,
+  "title": "Sample kitchen",
+  "job": "Kitchens and bathrooms",
+  "story": [
+    "This is sample text. The real story will say what the house needed, what we changed and what was hard to get right.",
+    "It stays this short: a few plain sentences, next to photographs large enough to show the work."
+  ],
+  "photos": [
+    {
+      "src": "../../assets/sample/kitchen-1.jpg",
+      "alt": "Dark stone kitchen with deep red cabinets"
+    },
+    {
+      "src": "../../assets/sample/kitchen-2.jpg",
+      "alt": "White bath against a veined marble wall"
+    },
+    {
+      "src": "../../assets/sample/kitchen-3.jpg",
+      "alt": "Pale stone kitchen island in a white room"
+    }
+  ]
+}

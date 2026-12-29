@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Tag from './Tag.astro';
+
+const people = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="team" id="team" aria-labelledby="team-title">
+  <div class="team-head">
+    <h2 id="team-title">Our team</h2>
+    <p>The people you will meet at your own front door.</p>
+  </div>
+  <ul>
+    {people.map(({ data }) => (
+      <li>
+        <Image src={data.portrait} alt={data.alt} width={960} height={1200} fit="cover" widths={[400, 700, 960]} sizes="(max-width: 700px) 46vw, 24vw" quality={74} />
+        <p><strong>{data.name}</strong> <span>{data.role}</span> {data.sample && <Tag>Sample</Tag>}</p>
+      </li>
+    ))}
+  </ul>
+</section>

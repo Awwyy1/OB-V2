@@ -1,0 +1,23 @@
+/* Page changes. The browser moves one photograph; nothing else competes with it. */
+::view-transition { pointer-events: none; background: var(--paper); }
+::view-transition-group(*) { animation-duration: 0.8s; animation-timing-function: var(--ease); }
+::view-transition-old(photo), ::view-transition-new(photo) { width: 100%; height: 100%; object-fit: cover; overflow: clip; mix-blend-mode: normal; }
+
+/* A project photo grows into the next page, or returns to its place.
+   The picture in the list shows the most of the photo, so it leads both ways.
+   The other one only takes over when the two match, which avoids a double image. */
+[data-move='grow']::view-transition-old(photo) { animation: hold 0.8s both; }
+[data-move='grow']::view-transition-new(photo) { animation: arrive 0.2s 0.6s linear both; }
+[data-move='shrink']::view-transition-old(photo) { animation: leave 0.1s linear both; }
+[data-move='shrink']::view-transition-new(photo) { animation: hold 0.8s both; }
+:is([data-move='grow'], [data-move='shrink'])::view-transition-old(root) { animation: leave 0.25s linear both; }
+:is([data-move='grow'], [data-move='shrink'])::view-transition-new(root) { animation: arrive 0.35s 0.5s linear both; }
+
+/* Any other page is uncovered from the bottom up, like a sash being raised. */
+[data-move='wipe']::view-transition-old(root) { animation: hold 0.65s both; }
+[data-move='wipe']::view-transition-new(root) { animation: raise 0.65s var(--ease) both; mix-blend-mode: normal; }
+
+@keyframes leave { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; } }
+@keyframes hold { to { opacity: 1; } }
+@keyframes raise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }

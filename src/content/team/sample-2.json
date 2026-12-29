@@ -1,0 +1,8 @@
+{
+  "sample": true,
+  "order": 2,
+  "name": "Name",
+  "role": "Role",
+  "portrait": "../../assets/sample/door-2.jpg",
+  "alt": "Green front door beside potted plants"
+}

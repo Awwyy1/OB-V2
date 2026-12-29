@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import poster from '../assets/stock/film-poster.jpg';
+import { site } from '../lib/site';
+---
+<section class="hero" data-hero>
+  <div class="hero-stage" data-hero-stage>
+    <a class="brand hero-brand" href="/">{site.name}</a>
+    <div class="opening" data-opening>
+      <div class="film" data-film>
+        <div class="film-media" data-film-media data-width={poster.width} data-height={poster.height}>
+          <Image src={poster} alt="A red front door between black railings in a white London house" widths={[560, 800, 1100, 1440, 2000]} sizes="(max-width: 700px) 110vw, 70vw" quality={52} loading="eager" fetchpriority="high" />
+          <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-wide="/film/film-wide.mp4" data-tall="/film/film-tall.mp4"></video>
+        </div>
+      </div>
+    </div>
+    <h1><span>We extend,</span> <span>convert and</span> <span>refurbish</span> <span>London houses.</span></h1>
+    <p class="actions">
+      <a class="button" href="#contact">Tell us about your house</a>
+      <a class="plain" href="#work">Our work</a>
+    </p>
+    <button class="film-button" type="button" hidden data-film-button><i aria-hidden="true"></i><span>Pause film</span></button>
+  </div>
+</section>
