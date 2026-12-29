@@ -8,15 +8,11 @@ const [lead, ...rest] = (await getPosts()).slice(0, 3);
 {lead && <section class="blog" id="blog" aria-labelledby="blog-title">
   <h2 id="blog-title">Before you build</h2>
   <article class="lead">
-    <Image src={lead.data.cover} alt="" widths={[600, 1000, 1600]} sizes="(max-width: 700px) 100vw, 58vw" quality={74} />
-    <div><h3><a href={`/blog/${lead.id}`}>{lead.data.title}</a></h3><p>{lead.data.summary}</p>{lead.data.draft && <Tag>Draft</Tag>}</div>
+    <div class="slot"><Image src={lead.data.cover} alt="" widths={[600, 1000, 1600, 2000]} sizes="(max-width: 700px) 120vw, 75vw" quality={74} /></div>
+    <h3><a href={`/blog/${lead.id}`}>{lead.data.title}</a></h3>
+    <div class="lead-text"><p>{lead.data.summary}</p>{lead.data.draft && <Tag>Draft</Tag>}</div>
   </article>
-  <div class="more">
-    {rest.map(({ id, data }) => (
-      <article>
-        <Image src={data.cover} alt="" width={900} height={600} fit="cover" widths={[400, 900]} sizes="(max-width: 700px) 36vw, 17vw" quality={74} />
-        <div><h3><a href={`/blog/${id}`}>{data.title}</a></h3><p>{data.summary}</p>{data.draft && <Tag>Draft</Tag>}</div>
-      </article>
-    ))}
-  </div>
+  {rest.map(({ id, data }) => (
+    <article class="more"><h3><a href={`/blog/${id}`}>{data.title}</a></h3><p>{data.summary}</p>{data.draft && <Tag>Draft</Tag>}</article>
+  ))}
 </section>}

@@ -1,35 +1,19 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Brand from '../components/Brand.astro';
 import Close from '../components/Close.astro';
-import Tag from '../components/Tag.astro';
+import Terrace from '../components/Terrace.astro';
+import door from '../assets/stock/menu-team.jpg';
 import { getTeam } from '../lib/content';
 
 const people = await getTeam();
-const shape = { width: 1200, height: 1500, fit: 'cover' as const, widths: [500, 800, 1200], sizes: '(max-width: 700px) 86vw, 42vw', quality: 76 };
 ---
 <Base title="Our team | OB Solutions" description="The people behind OB Solutions, a construction company in London." image={people[0]?.data.portrait} hidden={people.length === 0}>
   <Brand />
   <div class="people">
     <header><h1>Our team</h1><p>The people you will meet at your own front door.</p></header>
-    <ul>
-      {people.map(({ id, data }, i) => (
-        <li data-person>
-          <div class="portrait">
-            <Image {...shape} src={data.portrait} alt={data.alt} loading={i ? 'lazy' : 'eager'} />
-            {data.second && <div class="portrait-second" id={`second-${id}`}><Image {...shape} src={data.second} alt={data.secondAlt ?? ''} /></div>}
-          </div>
-          <div class="person">
-            <h2>{data.name}</h2>
-            <p class="role">{data.role} {data.sample && <Tag>Sample</Tag>}</p>
-            {data.line && <p class="line">{data.line}</p>}
-            {data.second && <button class="look" type="button" aria-pressed="false" data-look hidden>On site</button>}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <Terrace people={people} full />
     {people.length === 0 && <p class="nothing">There is nothing here yet.</p>}
   </div>
-  <Close slot="after" />
+  <Close slot="after" line="Meet us at your house." photo={door} />
 </Base>

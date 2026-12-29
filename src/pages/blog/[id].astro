@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Brand from '../../components/Brand.astro';
 import Close from '../../components/Close.astro';
 import Tag from '../../components/Tag.astro';
+import door from '../../assets/stock/menu-contact.jpg';
 import { getPosts } from '../../lib/content';
 import { site } from '../../lib/site';
 
@@ -53,6 +54,11 @@ const article = {
       <p>Checked on <time datetime={iso}>{day}</time>. This is general information and not advice about your own house. Rules change, so check with your council before you build.</p>
     </footer>
   </article>
-  {next && <a class="onward" href={`/blog/${next.id}`}><span>Read next</span> <span class="name">{next.data.title}</span></a>}
-  <Close slot="after" />
+  {next && (
+    <a class="next" href={`/blog/${next.id}`}>
+      <span class="caption"><span>Read next</span><span class="name">{next.data.title}</span>{next.data.draft && <Tag>Draft</Tag>}</span>
+      <span class="photo"><Image src={next.data.cover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 700px) 80vw, 42vw" quality={74} /></span>
+    </a>
+  )}
+  <Close slot="after" line="Ask us about your own house." photo={door} />
 </Base>

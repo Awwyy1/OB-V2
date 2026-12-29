@@ -5,8 +5,11 @@ import Tag from './Tag.astro';
 
 const projects = (await getProjects()).slice(0, 4);
 ---
-{projects.length > 0 && <section class="work" id="work" aria-labelledby="work-title">
-  <h2 id="work-title">Our work</h2>
+<section class="work" id="work" aria-label="Our work">
+  <div class="work-head">
+    <h2>The best extension looks as if the house always had it.</h2>
+    <p>OB Solutions is a construction company in London. We work on houses: extensions, loft conversions, full refurbishments, kitchens and bathrooms.</p>
+  </div>
   {projects.map(({ id, data, job }, i) => (
     <article class={`job job-${(i % 4) + 1}`}>
       <a href={`/work/${id}`}>
@@ -21,5 +24,5 @@ const projects = (await getProjects()).slice(0, 4);
       </a>
     </article>
   ))}
-  <p class="work-all"><a href="/work">All our work</a></p>
-</section>}
+  {projects.length > 0 && <p class="work-all"><a href="/work">All our work</a></p>}
+</section>

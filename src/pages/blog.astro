@@ -5,6 +5,7 @@ import Brand from '../components/Brand.astro';
 import Close from '../components/Close.astro';
 import Filter from '../components/Filter.astro';
 import Tag from '../components/Tag.astro';
+import arcade from '../assets/stock/menu-blog.jpg';
 import { getPosts } from '../lib/content';
 import { postSlot } from '../lib/wall';
 
@@ -35,5 +36,5 @@ const categories = [...new Set(posts.map(({ data }) => data.category))];
     <p class="visually-hidden" role="status" data-filter-status></p>
     {posts.length === 0 && <p class="nothing">There is nothing here yet.</p>}
   </div>
-  <Close slot="after" />
+  <Close slot="after" line="Ask us about your own house." photo={arcade} />
 </Base>

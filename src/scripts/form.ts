@@ -1,11 +1,11 @@
 import { onPage } from './motion';
+import { MOST_PHOTOS, panes } from './panes';
 
 const messages: Record<string, string> = {
   name: 'Please enter your name.',
   reply: 'Please enter a phone number or an email address.',
   message: 'Please write a line or two about the work.',
 };
-const MOST_PHOTOS = 6;
 const MOST_BYTES = 4_000_000;
 
 /** Phone photos are far larger than an email can carry, so each one is redrawn smaller first. */
@@ -44,13 +44,12 @@ onPage((signal) => {
   if (!form) return;
   const status = form.querySelector<HTMLElement>('[data-form-status]')!;
   const button = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
-  const input = form.querySelector<HTMLInputElement>('[name="photos"]')!;
   const opened = performance.now();
   let id = crypto.randomUUID();
   let sending = false;
 
-  const mark = (field: HTMLElement, text: string) => {
-    const error = document.getElementById(`${field.id}-error`)!;
+  const mark = (field: HTMLElement, text: string, name = field.id) => {
+    const error = document.getElementById(`${name}-error`)!;
     error.textContent = text;
     if (text) {
       field.setAttribute('aria-invalid', 'true');
@@ -62,7 +61,11 @@ onPage((signal) => {
     return !text;
   };
   const check = (field: HTMLInputElement) => mark(field, field.value.trim() ? '' : messages[field.name]!);
-  const checkPhotos = () => mark(input, (input.files?.length ?? 0) > MOST_PHOTOS ? `Please choose no more than ${MOST_PHOTOS} photos.` : '');
+  const photosNote = (text: string) => mark(photos.button, text, 'photos');
+  const photos = panes(form, signal, (tooMany) => {
+    id = crypto.randomUUID();
+    photosNote(tooMany ? `There is room for ${MOST_PHOTOS} photos. The others were left out.` : '');
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -70,7 +73,6 @@ onPage((signal) => {
     status.textContent = '';
     const fields = [...form.querySelectorAll<HTMLInputElement>('[required]')];
     const wrong = fields.filter((field) => !check(field));
-    if (!checkPhotos()) wrong.push(input);
     if (wrong[0]) return wrong[0].focus();
 
     if (form.dataset.connected !== 'true') {
@@ -85,13 +87,13 @@ onPage((signal) => {
     try {
       const data = new FormData(form);
       data.delete('photos');
-      const photos = await prepare([...(input.files ?? [])]);
-      if (!photos) {
-        mark(input, 'The photos are too large together. Please choose fewer.');
-        input.focus();
+      const pictures = await prepare(photos.files());
+      if (!pictures) {
+        photosNote('The photos are too large together. Please take one out.');
+        photos.button.focus();
         return;
       }
-      photos.forEach((photo, i) => data.append('photos', photo, `photo-${i + 1}`));
+      pictures.forEach((photo, i) => data.append('photos', photo, `photo-${i + 1}`));
       data.set('id', id);
       data.set('waited', String(Math.round(performance.now() - opened)));
       const response = await fetch(form.action, { method: 'POST', body: data, headers: { accept: 'application/json' }, signal: AbortSignal.timeout(40_000) });
@@ -99,14 +101,15 @@ onPage((signal) => {
       if (signal.aborted) return;
       if (response.ok && answer?.ok) {
         form.reset();
+        photos.clear();
         id = crypto.randomUUID();
         status.textContent = 'Your message has been sent. Thank you.';
         return;
       }
       status.textContent = answer?.message ?? 'The message was not sent. Your text is still here, so please try again.';
       const marked = Object.entries(answer?.fields ?? {}).flatMap(([name, text]) => {
-        const field = form.querySelector<HTMLElement>(`#${name}`);
-        if (field) mark(field, text);
+        const field = name === 'photos' ? photos.button : form.querySelector<HTMLElement>(`#${name}`);
+        if (field) mark(field, text, name);
         return field ? [field] : [];
       });
       marked[0]?.focus();
@@ -123,7 +126,6 @@ onPage((signal) => {
     // A changed message is a new message.
     if (!sending) id = crypto.randomUUID();
     const field = event.target as HTMLInputElement;
-    if (field === input) checkPhotos();
-    else if (field.getAttribute('aria-invalid') === 'true') check(field);
+    if (field.getAttribute('aria-invalid') === 'true') check(field);
   }, { signal });
 });

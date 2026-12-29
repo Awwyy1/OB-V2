@@ -1,22 +1,13 @@
 ---
-import { Image } from 'astro:assets';
 import { getTeam } from '../lib/content';
-import Tag from './Tag.astro';
+import Terrace from './Terrace.astro';
 
 const people = (await getTeam()).slice(0, 3);
 ---
 {people.length > 0 && <section class="team" id="team" aria-labelledby="team-title">
   <div class="team-head">
-    <h2 id="team-title">Our team</h2>
+    <h2 id="team-title"><a href="/team">Our team</a></h2>
     <p>The people you will meet at your own front door.</p>
-    <p><a class="plain" href="/team">Meet the team</a></p>
   </div>
-  <ul>
-    {people.map(({ data }) => (
-      <li>
-        <Image src={data.portrait} alt={data.alt} width={960} height={1200} fit="cover" widths={[400, 700, 960]} sizes="(max-width: 700px) 46vw, 24vw" quality={74} />
-        <p><strong>{data.name}</strong> <span>{data.role}</span> {data.sample && <Tag>Sample</Tag>}</p>
-      </li>
-    ))}
-  </ul>
+  <Terrace people={people} />
 </section>}

@@ -1,0 +1,28 @@
+---
+/**
+ * The front wall of one house. Every service is a window in it.
+ * On the overview all four can be opened. On a service page its own window is wide open,
+ * and the other three stay beside it as the way to the other services.
+ */
+import { Image } from 'astro:assets';
+import { getServices, splitName } from '../lib/content';
+
+interface Props { open?: string }
+const { open } = Astro.props;
+const services = await getServices();
+const photo = { widths: [500, 900, 1400, 2000], quality: 74 };
+---
+<ul class:list={['windows', open && 'has-open']}>
+  {services.map(({ id, data }, i) => (
+    <li data-raise class:list={[id === open && 'is-here']}>
+      {id === open ? (
+        <span class="window" data-window={id}><Image {...photo} src={data.photo} alt={data.alt} sizes="(max-width: 700px) 100vw, 70vw" loading="eager" fetchpriority="high" /></span>
+      ) : (
+        <a href={`/services/${id}`}>
+          <span class="name">{splitName(data.name).filter(Boolean).map((part) => <span>{part} </span>)}</span>
+          <span class="window" data-window={id}><Image {...photo} src={data.photo} alt="" sizes={open ? '(max-width: 700px) 60vw, 46vw' : '(max-width: 700px) 100vw, 46vw'} loading={open || i ? 'lazy' : 'eager'} /></span>
+        </a>
+      )}
+    </li>
+  ))}
+</ul>

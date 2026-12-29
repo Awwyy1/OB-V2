@@ -41,12 +41,12 @@
 .related { padding-top: var(--gap); }
 .related .wall-head { padding-top: 0; }
 .work-all { grid-column: 2 / -1; font: 400 clamp(34px, 4.2vw, 70px)/1 var(--font-display); letter-spacing: -0.026em; }
-.work-all a, .onward, .close-link { text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.work-all a { text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
 .work-all a:hover { text-decoration-thickness: 5px; }
 
 /* Services: a front wall with four windows. One is always open. */
 .facade { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100svh; min-height: 620px; padding: 0 var(--edge); background: var(--door); color: var(--paper); }
-.facade h1 { padding-top: clamp(112px, 17svh, 190px); font-size: min(9.6vw, 17svh); }
+.facade > h1 { padding-top: clamp(112px, 17svh, 190px); font-size: min(9.6vw, 17svh); }
 .windows { display: flex; gap: 14px; margin-top: 2svh; }
 .windows li { flex: 1 1 0; min-width: 0; transition: flex-grow 0.75s var(--ease); }
 .windows a { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; text-decoration: none; }
@@ -54,17 +54,22 @@
 .windows .name span { white-space: nowrap; }
 .window { position: relative; overflow: clip; }
 .window img { position: absolute; left: 50%; top: 0; width: 46vw; height: 100%; max-width: none; object-fit: cover; transform: translateX(-50%); }
-.windows li:first-child { flex-grow: 2.7; }
-.windows:has(li:is(:hover, :focus-within)) li { flex-grow: 1; }
-.windows:has(li:is(:hover, :focus-within)) li:is(:hover, :focus-within) { flex-grow: 2.7; }
+.windows:not(.has-open) li:first-child { flex-grow: 2.7; }
+.windows:not(.has-open):has(li:is(:hover, :focus-within)) li { flex-grow: 1; }
+.windows:not(.has-open):has(li:is(:hover, :focus-within)) li:is(:hover, :focus-within) { flex-grow: 2.7; }
 
-/* One service: the window is on the left and the page is read beside it. */
-.service { display: grid; grid-template-columns: repeat(12, 1fr); }
-.service-photo { grid-column: 1 / 7; height: 100svh; min-height: 560px; }
-.service-photo img { width: 100%; height: 100%; object-fit: cover; }
-.service-text { grid-column: 7 / 13; align-self: end; padding: 140px var(--edge) clamp(40px, 5vw, 76px) clamp(32px, 3.4vw, 60px); }
-.service h1 { font-size: clamp(50px, 6.1vw, 108px); }
-.service-text p { max-width: 27em; margin-top: clamp(24px, 2.6vw, 44px); font-size: clamp(19px, 1.6vw, 25px); }
+/* One service: its window is wide open and its neighbours stand beside it. */
+.facade-head { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; padding-top: clamp(104px, 14svh, 160px); }
+.is-service h1 { grid-column: 1 / 9; padding: 0; font-size: min(7.6vw, 15svh); }
+.is-service .facade-head p { grid-column: 9 / 13; font-size: clamp(17px, 1.35vw, 21px); }
+.has-open { margin-top: 3.4svh; }
+.has-open li { flex: 0 0 clamp(116px, 9vw, 176px); transition: flex-basis 0.6s var(--ease); }
+.windows.has-open li.is-here { flex: 1 1 0; }
+.has-open li:not(.is-here):is(:hover, :focus-within) { flex-basis: clamp(140px, 13vw, 250px); }
+.has-open .is-here { display: grid; }
+.has-open .name { min-height: 0; height: 4.4em; font: 500 16px/1.3 var(--font-text); letter-spacing: 0; }
+.has-open .is-here .window { margin-top: 0; }
+.is-here .window img { left: 0; width: 100%; transform: none; }
 .settle { padding: var(--gap) var(--edge); }
 .settle dl { display: grid; gap: clamp(48px, 6vw, 100px); margin-top: clamp(48px, 7vw, 116px); }
 .settle dl div { display: grid; grid-template-columns: repeat(12, 1fr); align-items: baseline; }
@@ -75,32 +80,23 @@
 .settle-more { margin: clamp(56px, 7vw, 112px) 0 0 58.33%; font-size: 19px; }
 .settle-more span { display: block; color: var(--quiet); }
 .settle-more .tag { display: inline-block; color: inherit; }
-.onward { display: block; padding: 0 var(--edge) var(--gap); text-decoration: none; }
-.onward .name { display: block; margin-top: 8px; font-size: clamp(48px, 9.6vw, 170px); text-decoration: underline transparent; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; transition: text-decoration-color 0.3s linear; }
-.onward:hover .name { text-decoration-color: currentColor; }
 
-/* Team: large portraits. A second photo is raised over the first. */
+/* Team: a second photo is raised over the portrait. */
 .people { padding-bottom: var(--gap); }
 .people header { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; padding: clamp(140px, 13vw, 220px) var(--edge) clamp(56px, 7vw, 116px); }
 .people h1 { grid-column: 1 / 9; }
 .people header p { grid-column: 9 / 13; font-size: clamp(19px, 1.6vw, 25px); }
-.people ul { display: grid; gap: var(--gap); }
-.people li { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; }
-.portrait { position: relative; grid-area: 1 / 1 / 2 / 7; overflow: clip; }
-.portrait img { width: 100%; }
 .portrait-second { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 0.7s var(--ease); }
 .is-on-site .portrait-second { clip-path: inset(0); }
 @media (hover: hover) { .portrait:hover .portrait-second { clip-path: inset(0); } }
-.person { grid-area: 1 / 7 / 2 / 13; padding: 0 var(--edge) 0 32px; }
-.person h2 { font-size: clamp(46px, 6.4vw, 112px); }
-.role { margin-top: 14px; font-size: 19px; }
-.line { max-width: 24em; margin-top: 22px; font-size: clamp(19px, 1.6vw, 25px); }
-.look { min-height: 48px; margin-top: 26px; padding: 11px 20px 12px; border: 2px solid var(--ink); background: none; cursor: pointer; }
-.look:hover, .look[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-.people li:nth-child(3n + 2) .portrait { grid-column: 8 / 13; }
-.people li:nth-child(3n + 2) .person { grid-column: 3 / 8; padding: 0 32px 0 0; }
-.people li:nth-child(3n) .portrait { grid-column: 3 / 8; }
-.people li:nth-child(3n) .person { grid-column: 8 / 13; }
+.look { position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; }
+.look::before { content: ''; position: absolute; right: 0; bottom: 0; width: 52px; height: 56px; background: var(--door); }
+.look .sash { position: absolute; right: 18px; bottom: 16px; color: var(--paper); }
+.portrait:hover .sash::after, .is-on-site .sash::after { transform: translateY(-8px); }
+.look:focus-visible { outline: 3px solid var(--paper); outline-offset: -9px; }
+.people .person h2 { font-size: clamp(38px, 4.4vw, 76px); }
+.line { max-width: 22em; }
+.terrace li:nth-child(n + 5) .portrait { margin-top: 48px; }
 
 /* Blog: a magazine. One story leads and the others take turns. */
 .magazine { padding-bottom: var(--gap); }
@@ -177,9 +173,21 @@
 
 .nothing { padding: 0 var(--edge) var(--gap); font-size: clamp(19px, 1.6vw, 25px); }
 
-.close { padding: var(--gap) var(--edge); background: var(--door); color: var(--paper); }
-.close-link { display: inline-block; max-width: 8em; font: 400 clamp(54px, 9.6vw, 170px)/0.98 var(--font-display); letter-spacing: -0.03em; text-decoration: underline transparent; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; transition: text-decoration-color 0.3s linear; }
-.close-link:hover { text-decoration-color: currentColor; }
+/* The end of a page: the last opening is raised as the page arrives. */
+.close { position: relative; display: grid; min-height: 92svh; padding: var(--gap) var(--edge) clamp(56px, 6vw, 96px); background: var(--door); color: var(--paper); }
+.close-photo { position: absolute; left: 56.4%; width: 32.9%; inset-block: 0; overflow: clip; }
+.close-photo img { width: 100%; height: 100%; object-fit: cover; }
+.close-text { align-self: end; width: 48vw; }
+.close-line { font: 400 min(7.15vw, 128px)/0.99 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+.close .button { margin-top: 34px; }
+.close .button:hover { background: var(--ink); color: var(--paper); }
+.page:has(.close) .footer { padding-top: 40px; }
+@keyframes unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@supports (animation-timeline: view()) {
+  .motion .close-photo { animation: unroll linear both; }
+  /* Kept apart: the minifier would fold the timeline into the line above, which browsers reject. */
+  .motion .page .close-photo { animation-timeline: view(); animation-range: cover 10% cover 46%; }
+}
 .close :focus-visible, :is(.knock, .lost, .sent, .facade) :focus-visible { outline-color: var(--paper); }
 
 .lost { height: 100svh; min-height: 520px; overflow: clip; }
@@ -211,32 +219,35 @@
   .work-all { grid-column: 1 / -1; padding: 0 var(--edge); }
 
   .facade { display: block; height: auto; padding: 0 0 72px; }
-  .facade h1 { padding: 104px var(--edge) 0; font-size: 17.5vw; }
+  .facade > h1 { padding: 104px var(--edge) 0; font-size: 17.5vw; }
   .windows { display: grid; gap: 52px; margin-top: 44px; }
   .windows a { display: block; height: auto; }
   .windows .name { display: block; min-height: 0; padding: 0 var(--edge) 14px; font-size: 11.6vw; }
   .windows .name span { white-space: normal; }
   .window { display: block; height: 52svh; margin-left: 18vw; }
-  .windows li:nth-child(even) .window { margin: 0 18vw 0 0; }
+  .windows:not(.has-open) li:nth-child(even) .window { margin: 0 18vw 0 0; }
   .window img { width: 100%; }
   .motion.can-watch .window { clip-path: inset(100% 0 0 0); transition: clip-path 0.9s var(--ease); }
   .motion.can-watch .is-open .window { clip-path: inset(0); }
 
-  .service-photo { grid-column: 1 / 12; height: 62svh; min-height: 0; }
-  .service-text { grid-column: 1 / -1; padding: 28px var(--edge) 0; }
-  .service h1 { font-size: 13.6vw; }
+  .facade.is-service { padding-bottom: 8px; }
+  .facade-head { display: block; padding: 104px var(--edge) 0; }
+  .is-service h1 { font-size: 14.6vw; }
+  .is-service .facade-head p { margin-top: 20px; font-size: 18px; }
+  .windows.has-open { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 32px; }
+  .has-open li.is-here { grid-column: 1 / -1; order: -1; }
+  .has-open .is-here .window { height: 58svh; margin: 0; }
+  .has-open li:not(.is-here) .window { height: 20svh; margin: 0; }
+  .has-open li:not(.is-here) a { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .has-open .name { height: auto; min-height: 4.6em; align-content: start; padding: 10px 0 0 10px; font-size: 15px; }
   .settle dl div { display: block; }
   .settle dd { margin: 12px 0 0 18vw; }
   .settle-more { margin-left: 18vw; }
-  .onward .name { font-size: 14vw; }
 
   .people header, .magazine header { display: block; padding: 104px var(--edge) 40px; }
   .people header p { margin-top: 20px; }
-  .people ul { gap: 80px; }
-  .people li { display: block; }
-  .people li .portrait { margin-right: 14vw; }
-  .people li:nth-child(even) .portrait { margin: 0 0 0 14vw; }
-  .people li .person, .people li:nth-child(n) .person { padding: 18px var(--edge) 0; }
+  .people .person h2 { font-size: 40px; }
+  .terrace li:nth-child(n + 5) .portrait { margin-top: 0; }
 
   .magazine .filter { margin-top: 28px; }
   .magazine ul { gap: 72px; }
@@ -262,7 +273,10 @@
   .knock-door img { position: static; height: 100%; }
   .knock-text { width: auto; padding: 28px var(--edge) 0; }
   .knock h1 { font-size: 13.4vw; }
-  .close-link { font-size: 15.4vw; }
+  .close { display: flex; flex-direction: column-reverse; gap: 44px; min-height: 0; padding: 0 0 48px; }
+  .close-photo { position: static; align-self: end; width: 70vw; height: 58svh; }
+  .close-text { width: auto; align-self: stretch; padding: 32px var(--edge) 0; }
+  .close-line { font-size: 14.4vw; }
   .lost { display: grid; grid-template-rows: 64px minmax(0, 1fr) auto; height: 100svh; }
   .lost-door { position: static; grid-row: 2; width: 70vw; justify-self: end; min-height: 0; }
   .lost-text { grid-row: 3; width: auto; height: auto; padding: 24px var(--edge) 32px; }

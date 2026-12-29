@@ -1,9 +1,18 @@
 ---
+/** The end of a page: a last opening is raised beside one plain sentence. */
+import { Image } from 'astro:assets';
 import Direct from './Direct.astro';
 import Footer from './Footer.astro';
+
+interface Props { line: string; photo: ImageMetadata }
+const { line, photo } = Astro.props;
 ---
 <aside class="close" aria-label="Contact">
-  <a class="close-link" href="/contact">Tell us about your house.</a>
-  <Direct />
+  <div class="close-photo"><Image src={photo} alt="" widths={[600, 900, 1400]} sizes="(max-width: 700px) 62vw, 33vw" quality={74} /></div>
+  <div class="close-text">
+    <p class="close-line">{line}</p>
+    <Direct />
+    <p><a class="button" href="/contact">Write to us</a></p>
+  </div>
 </aside>
 <Footer />

@@ -4,12 +4,13 @@ import { formConnected } from '../lib/launch-guard.mjs';
 <form class="form" method="post" action="/api/contact" enctype="multipart/form-data" novalidate data-form data-connected={String(formConnected)}>
   <p class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required /><span class="error" id="name-error"></span></p>
   <p class="field"><label for="reply">Phone or email</label><input id="reply" name="reply" maxlength="200" autocapitalize="none" spellcheck="false" required /><span class="error" id="reply-error"></span></p>
-  <p class="field"><label for="message">What would you like to build or change?</label><textarea id="message" name="message" rows="3" maxlength="4000" required></textarea><span class="error" id="message-error"></span></p>
-  <p class="field file">
-    <label for="photos">Photos of the house, if you have them (up to 6)</label>
+  <p class="field"><label for="message">What would you like to build or change?</label><textarea id="message" name="message" rows="2" maxlength="4000" required></textarea><span class="error" id="message-error"></span></p>
+  <div class="field file" data-panes>
+    <label for="photos">Show us the rooms, if you like. Up to six photos.</label>
     <input id="photos" name="photos" type="file" accept="image/*" multiple />
+    <div class="panes" role="group" aria-label="Your photos" data-panes-window hidden></div>
     <span class="error" id="photos-error"></span>
-  </p>
+  </div>
   <p class="trap" aria-hidden="true"><label for="website">Leave this box empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></p>
   <button class="button" type="submit">Send</button>
   <p class="form-note">We use your details to answer you. <a href="/privacy">How we handle them</a>.</p>

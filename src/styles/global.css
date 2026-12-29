@@ -23,7 +23,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; padding: 0; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; border-radius: 0; }
-h1, h2, h3, .name, .brand, .statement-line, .service-name, .footer-name { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.026em; line-height: 0.99; text-wrap: balance; }
+h1, h2, h3, .name, .brand, .service-name, .footer-name { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.026em; line-height: 0.99; text-wrap: balance; }
 h2 { font-size: clamp(42px, 5.6vw, 92px); }
 h3 { font-size: clamp(27px, 2.7vw, 44px); line-height: 1.05; }
 p { text-wrap: pretty; }
@@ -92,13 +92,12 @@ main:focus { outline: 0; }
 .film-button.is-paused i { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
 /* Statement */
-.statement { display: grid; grid-template-columns: repeat(12, 1fr); padding: calc(var(--gap) * 1.1) var(--edge) var(--gap); }
-.statement-line { grid-column: 1 / 11; font-size: clamp(44px, 7.4vw, 128px); }
-.statement-text { grid-column: 8 / 13; margin-top: clamp(40px, 5vw, 84px); font-size: clamp(19px, 1.5vw, 24px); }
 
 /* Our work: every photo keeps its own shape and its own place. */
-.work { display: grid; grid-template-columns: repeat(12, 1fr); row-gap: var(--gap); }
-.work h2 { grid-area: 1 / 1 / 2 / 7; padding-left: var(--edge); align-self: start; }
+.work { display: grid; grid-template-columns: repeat(12, 1fr); row-gap: var(--gap); padding-top: var(--gap); }
+/* The claim stands right beside the first piece of evidence. */
+.work-head { grid-area: 1 / 1 / 2 / 7; align-self: start; padding: 0 32px 0 var(--edge); }
+.work-head p { max-width: 27em; margin-top: clamp(28px, 2.8vw, 48px); font-size: clamp(18px, 1.4vw, 22px); }
 .job { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
 .job a { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: end; text-decoration: none; }
 .photo { display: block; overflow: clip; }
@@ -150,31 +149,48 @@ main:focus { outline: 0; }
 .is-before { left: 0; } .is-after { right: 0; }
 .compare-note { padding: 18px var(--edge) 0; color: var(--quiet); }
 
-/* Team: portraits climb like a staircase. */
-.team { display: grid; grid-template-columns: repeat(12, 1fr); padding: calc(var(--gap) * 1.1) var(--edge) var(--gap); }
-.team-head { grid-column: 1 / 5; }
-.team-head p { margin-top: 24px; max-width: 20em; font-size: 19px; }
-.team ul { grid-column: 5 / 13; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.team li:nth-child(3n + 1) { margin-top: 14vw; } .team li:nth-child(3n + 2) { margin-top: 7vw; }
-.team img { width: 100%; }
-.team li p { margin-top: 14px; }
-.team li strong { display: block; font: 400 28px/1.1 var(--font-display); }
-.team li .tag { margin-left: 8px; }
+/* Team: a terrace. Everyone stands on one ground line, under an uneven roofline. */
+.team { padding: calc(var(--gap) * 1.1) 0 var(--gap); }
+.team-head { display: grid; grid-template-columns: repeat(12, 1fr); }
+.team-head h2 { grid-column: 1 / 6; padding-left: var(--edge); }
+.team-head a { text-decoration: none; }
+.team-head a:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
+/* The sentence stands in the gap above the lower portrait. */
+.team-head p { position: relative; top: 7vw; grid-column: 6 / 9; align-self: end; padding: 0 24px 0 28px; font-size: 19px; }
+.team .terrace { margin-top: 32px; }
+.terrace { display: grid; grid-template-columns: repeat(12, 1fr); }
+.terrace li { display: grid; grid-column: span var(--width); grid-row: span 2; grid-template-rows: subgrid; }
+.portrait { position: relative; align-self: end; height: calc(var(--height) * 1vw); overflow: clip; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.person { padding: 20px 28px 0; }
+.terrace li:first-child .person { padding-left: var(--edge); }
+.person p { margin-top: 8px; font-size: 19px; }
+.person .tag { margin-left: 8px; }
 
 /* Blog */
-.blog { padding-bottom: var(--gap); }
-.blog h2 { padding: 0 var(--edge) clamp(32px, 4vw, 64px); }
-.lead { display: grid; grid-template-columns: 7fr 5fr; align-items: end; }
-.lead img { width: 100%; }
-.lead div { padding: 0 var(--edge) 0 32px; }
-.lead h3 { font-size: clamp(36px, 4.6vw, 78px); line-height: 1; }
-.blog p { margin: 16px 0 14px; max-width: 30em; }
-.more { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: clamp(48px, 6vw, 96px) var(--edge) 0; }
-.more article { display: grid; grid-template-columns: 2fr 3fr; gap: 24px; align-items: start; }
+.blog { display: grid; grid-template-columns: repeat(12, 1fr); padding-bottom: var(--gap); }
+.blog h2 { grid-column: 1 / -1; padding: 0 var(--edge); }
+.blog p { max-width: 27em; font-size: 19px; }
 .blog article { position: relative; }
+.blog h3 { letter-spacing: -0.03em; }
 .blog h3 a { text-decoration: none; }
 .blog h3 a::after { content: ''; position: absolute; inset: 0; }
-.blog article:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.blog article:hover h3 a { text-decoration: underline; text-decoration-thickness: 0.04em; text-underline-offset: 0.12em; }
+.blog .tag { display: inline-block; margin-top: 14px; }
+/* The picture is seen as if through a letterbox. */
+.lead { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: clamp(40px, 5vw, 84px); }
+.slot { grid-column: 4 / 13; height: 21vw; overflow: clip; }
+.slot img { width: 100%; height: 100%; object-fit: cover; transition: clip-path 0.7s var(--ease); }
+.lead h3 { grid-column: 1 / -1; padding: clamp(24px, 2.6vw, 44px) var(--edge) 0; font-size: clamp(50px, 9.6vw, 172px); line-height: 0.95; }
+.lead-text { grid-column: 8 / 13; margin-top: clamp(20px, 2.2vw, 36px); padding-right: var(--edge); }
+@media (hover: hover) {
+  .motion .slot img { clip-path: inset(16% 0); }
+  .motion .lead:is(:hover, :focus-within) .slot img { clip-path: inset(0); }
+}
+.more { grid-column: 1 / 7; margin-top: clamp(56px, 7vw, 116px); padding: 0 32px 0 var(--edge); }
+.more ~ .more { grid-column: 7 / 13; padding: 0 var(--edge) 0 0; }
+.more h3 { font-size: clamp(34px, 3.9vw, 68px); line-height: 1; }
+.more p { margin-top: 16px; }
 
 /* Contact and footer: back to the colour of the door. */
 .contact, .footer { background: var(--door); color: var(--paper); }
@@ -192,6 +208,20 @@ main:focus { outline: 0; }
 .field.file input { border: 0; padding: 12px 0; font-size: 16px; }
 .field.file input:focus-visible { outline: 3px solid var(--paper); }
 .file ::file-selector-button { margin-right: 16px; padding: 11px 18px; border: 2px solid var(--paper); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+/* Six panes of a sash window. The rail across the middle is the thickest line. */
+.panes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; max-width: 400px; margin: 14px 0 12px; padding: 7px; border: 2px solid var(--paper); }
+.pane { position: relative; aspect-ratio: 5 / 6; outline: 1.5px solid var(--paper); outline-offset: 0; overflow: clip; }
+.pane:nth-child(-n + 3) { margin-bottom: 6px; }
+.pane img { width: 100%; height: 100%; object-fit: cover; }
+.pane span { display: block; padding: 12px; font-size: 14px; overflow-wrap: anywhere; }
+.pane-add { position: absolute; inset: 0; width: 100%; padding: 12px; border: 0; background: var(--paper); color: var(--door); font-size: 17px; line-height: 1.2; text-align: left; display: flex; align-items: flex-end; cursor: pointer; }
+.pane-add:hover { background: var(--ink); color: var(--paper); }
+.pane-remove { position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 0; background: var(--door); cursor: pointer; }
+.pane-remove::before, .pane-remove::after { content: ''; position: absolute; left: 13px; top: 21px; width: 18px; height: 2px; background: var(--paper); transform: rotate(45deg); }
+.pane-remove::after { transform: rotate(-45deg); }
+.pane-remove:hover { background: var(--ink); }
+.form .panes :focus-visible { outline-offset: -7px; }
+.form .pane-add:focus-visible { outline-color: var(--door); }
 .form .button:hover { background: var(--ink); color: var(--paper); }
 .form-status { min-height: 3em; margin-top: 20px; }
 .footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 24px 48px; padding: 0 var(--edge) 40px; }
@@ -246,12 +276,12 @@ main:focus { outline: 0; }
   .menu nav a { font-size: min(15.4vw, 9.2svh); line-height: 1.12; }
   .menu:has(.menu-contact) nav { bottom: 84px; }
 
-  .statement-line, .statement-text { grid-column: 1 / -1; }
-  .statement-text { margin-left: 18vw; }
-  .work h2 { grid-area: 1 / 1 / 2 / -1; }
+  .work-head { grid-area: 1 / 1 / 2 / -1; padding-right: var(--edge); }
+  .work-head h2 { font-size: 12.6vw; }
+  .work-head p { margin-left: 18vw; }
   .work { row-gap: 72px; }
   .job, .job-3, .job-4 { grid-column: 1 / -1; grid-row: auto; margin: 0; }
-  .work .job-1 { grid-row: 2; margin-top: -32px; }
+  .work .job-1 { grid-row: 2; }
   .job :is(.photo, .caption) { grid-row: auto !important; }
   .job .caption, .job-1 .caption, .job-2 .caption { grid-column: 1 / -1; padding: 16px var(--edge) 0; }
   .job-1 .photo { grid-column: 4 / 13; }
@@ -268,12 +298,23 @@ main:focus { outline: 0; }
 
   .compare-view { height: 118vw; }
   .keys { display: none; }
-  .team-head, .team ul { grid-column: 1 / -1; }
-  .team ul { grid-template-columns: 1fr 1fr; margin-top: 40px; }
-  .team li:nth-child(n) { margin-top: 0; } .team li:nth-child(even) { margin-top: 22vw; }
-  .lead { grid-template-columns: 1fr; }
-  .lead div { padding: 20px var(--edge) 0; }
-  .more { grid-template-columns: 1fr; }
+  .team-head { display: block; }
+  .team-head p { position: static; max-width: 16em; margin-top: 20px; padding: 0 var(--edge); }
+  .team .terrace { margin-top: 36px; }
+  .terrace { grid-template-columns: 7fr 5fr; row-gap: 0; }
+  .terrace li { grid-column: auto; padding-bottom: 44px; }
+  .terrace li .portrait { height: 74vw; }
+  .terrace li:nth-child(even) .portrait { height: 60vw; }
+  .terrace li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .terrace li:last-child:nth-child(odd) .portrait { width: 78vw; height: 88vw; justify-self: end; }
+  .terrace li .person { padding: 14px 14px 0; }
+  .terrace li:nth-child(odd) .person { padding-left: var(--edge); }
+  .person p { font-size: 17px; }
+  .slot { grid-column: 3 / 13; height: 58vw; }
+  .lead h3 { font-size: 15vw; }
+  .lead-text { grid-column: 3 / 13; }
+  .more, .more ~ .more { grid-column: 1 / -1; padding: 0 var(--edge); }
+  .more h3 { font-size: 10vw; }
   .contact-head, .contact .form { grid-column: 1 / -1; }
   .project dl, .story { grid-column: 1 / -1; }
   .project-photo { height: 74svh; }

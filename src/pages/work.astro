@@ -4,6 +4,7 @@ import Brand from '../components/Brand.astro';
 import Close from '../components/Close.astro';
 import Filter from '../components/Filter.astro';
 import Job from '../components/Job.astro';
+import stairs from '../assets/stock/menu-services.jpg';
 import { getProjects, getServices } from '../lib/content';
 import { arrange } from '../lib/wall';
 
@@ -24,5 +25,5 @@ const slots = arrange(projects.map(({ data }) => data.photos[0]!.src.width > dat
     <p class="visually-hidden" role="status" data-filter-status></p>
     {projects.length === 0 && <p class="nothing">There is nothing here yet.</p>}
   </div>
-  <Close slot="after" />
+  <Close slot="after" line="What would you change in yours?" photo={stairs} />
 </Base>
