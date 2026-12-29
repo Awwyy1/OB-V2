@@ -23,7 +23,7 @@ const article = data.article && (await getPosts()).some((post) => post.id === da
 <Base title={`${data.name} in London | OB Solutions`} description={data.intro.split('. ')[0]!.replace(/\.?$/, '.')} image={data.photo}>
   <Brand />
   <section class="facade is-service" aria-labelledby="service-title">
-    <div class="facade-head">
+    <div class="head">
       <h1 id="service-title">{data.name}</h1>
       <p>{data.intro}</p>
     </div>
@@ -39,9 +39,9 @@ const article = data.article && (await getPosts()).some((post) => post.id === da
     )}
   </section>
   {related.length > 0 && (
-    <section class="wall related" data-first={slots[0]} aria-labelledby="related-title">
-      <h2 id="related-title" class="wall-head">From our work</h2>
-      <ul class="wall-photos">{related.map((project, i) => <Job project={project} slot={slots[i]!} />)}</ul>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">From our work</h2>
+      <ul class="hang">{related.map((project, i) => <Job project={project} slot={slots[i]!} />)}</ul>
     </section>
   )}
   <Contact slot="after" />

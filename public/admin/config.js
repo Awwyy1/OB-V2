@@ -91,7 +91,7 @@ window.CMS.init({
         thumbnail: 'photos.*.src',
         ...photos('projects'),
         fields: [
-          { name: 'title', label: 'Title', hint: 'What you would call it, for example "Kitchen on the garden side".', widget: 'string' },
+          { name: 'title', label: 'Title', hint: 'What you would call it, for example "Kitchen behind the old scullery door".', widget: 'string' },
           { name: 'service', label: 'Type of job', widget: 'relation', collection: 'services', value_field: '{{slug}}', display_fields: ['name'] },
           { name: 'area', label: 'Area', hint: 'The part of London. Never the full address.', widget: 'string', required: false },
           { name: 'house', label: 'House', hint: 'For example "Victorian terrace".', widget: 'string', required: false },
@@ -125,7 +125,7 @@ window.CMS.init({
         ...photos('services'),
         fields: [
           { name: 'name', label: 'Name', widget: 'string' },
-          { name: 'job', label: 'One job of this kind', hint: 'Shown beside a project, for example "Loft conversion".', widget: 'string' },
+          { name: 'job', label: 'One job of this kind', hint: 'Shown beside a project, for example "Full refurbishment".', widget: 'string' },
           photo('photo', 'Photo', 'An upright photo works best.'),
           alt(),
           { name: 'intro', label: 'Introduction', widget: 'text' },
@@ -184,7 +184,7 @@ window.CMS.init({
           { name: 'lead', label: 'Lead story', hint: 'Shown first and largest.', widget: 'boolean', default: false, required: false },
           { name: 'title', label: 'Title', widget: 'string' },
           { name: 'summary', label: 'Summary', hint: 'One or two sentences. Search engines show this too.', widget: 'text' },
-          { name: 'category', label: 'Subject', hint: 'Use the same word for the same subject, for example "Planning".', widget: 'string' },
+          { name: 'category', label: 'Subject', hint: 'Use the same word for the same subject, for example "Safety".', widget: 'string' },
           photo('cover', 'Cover'),
           alt(),
           { name: 'date', label: 'Date checked', hint: 'The day you last checked the facts.', widget: 'datetime', format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false },

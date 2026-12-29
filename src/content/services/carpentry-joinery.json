@@ -1,0 +1,23 @@
+{
+  "order": 4,
+  "name": "Carpentry and joinery",
+  "job": "Carpentry and joinery",
+  "photo": "../../assets/stock/service-joinery.jpg",
+  "alt": "Timber staircase turning in front of tall windows",
+  "intro": "Floors, stairs, doors, skirting and cupboards are the parts of a house your hands know. In an old one almost nothing is square, so new timber has to be cut to the walls that are there.",
+  "questions": [
+    {
+      "question": "Mend or replace?",
+      "answer": "Old floorboards, doors and sash windows can often be repaired by letting in new timber. Look at each one before you order its replacement."
+    },
+    {
+      "question": "Is the house dry?",
+      "answer": "Timber moves as it takes up damp and dries out again. Floors and doors are best fitted once new plaster is dry and the heating is on."
+    },
+    {
+      "question": "What will it hold?",
+      "answer": "Shelves for books need stronger fixings than shelves for glasses. Decide what goes where before the cupboards are drawn."
+    }
+  ],
+  "article": "inside-a-listed-house"
+}

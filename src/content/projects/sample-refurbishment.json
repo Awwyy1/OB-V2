@@ -1,6 +1,6 @@
 {
   "sample": true,
-  "order": 4,
+  "order": 1,
   "title": "Sample refurbishment",
   "service": "house-refurbishment",
   "house": "",
@@ -10,11 +10,15 @@
   "photos": [
     {
       "src": "../../assets/sample/refurbishment-1.jpg",
-      "alt": "Curved staircase with a wooden handrail"
+      "alt": "Room with a wall of books, dark sash windows and a tiled fireplace"
     },
     {
       "src": "../../assets/sample/refurbishment-2.jpg",
-      "alt": "Window light falling on a long curtain"
+      "alt": "White room with an open window, an old radiator and a herringbone floor"
+    },
+    {
+      "src": "../../assets/sample/refurbishment-3.jpg",
+      "alt": "Curved staircase with a wooden handrail"
     }
   ]
 }

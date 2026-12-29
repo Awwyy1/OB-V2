@@ -12,14 +12,14 @@ const projects = await getProjects();
 const kinds = (await getServices()).filter(({ id }) => projects.some(({ data }) => data.service.id === id));
 const slots = arrange(projects.map(({ data }) => data.photos[0]!.src.width > data.photos[0]!.src.height));
 ---
-<Base title="Our work | OB Solutions" description="Extensions, loft conversions, refurbishments, kitchens and bathrooms by OB Solutions in London." image={projects[0]?.data.photos[0]?.src} hidden={projects.length === 0}>
+<Base title="Our work | OB Solutions" description="Refurbished houses, kitchens, bathrooms, plasterwork and joinery by OB Solutions in London." image={projects[0]?.data.photos[0]?.src} hidden={projects.length === 0}>
   <Brand />
-  <div class="wall" data-wall data-first={slots[0]}>
-    <header class="wall-head">
+  <div class="wall" data-wall>
+    <header class="head">
       <h1>Our work</h1>
       <Filter label="Type of job" kinds={kinds.map(({ id, data }) => [id, data.name])} />
     </header>
-    <ul class="wall-photos">
+    <ul class="hang">
       {projects.map((project, i) => <Job project={project} slot={slots[i]!} eager={i === 0} />)}
     </ul>
     <p class="visually-hidden" role="status" data-filter-status></p>

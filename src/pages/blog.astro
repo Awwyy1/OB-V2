@@ -7,27 +7,30 @@ import Filter from '../components/Filter.astro';
 import Tag from '../components/Tag.astro';
 import arcade from '../assets/stock/menu-blog.jpg';
 import { getPosts } from '../lib/content';
-import { postSlot } from '../lib/wall';
+import { arrange, slotSizes } from '../lib/wall';
 
 const posts = await getPosts();
+// The lead story always gets the full width.
+const landscape = posts.map(({ data }, i) => i === 0 || data.cover.width > data.cover.height);
+const slots = arrange(landscape);
 const categories = [...new Set(posts.map(({ data }) => data.category))];
 ---
-<Base title="Blog: before you build | OB Solutions" description="Planning permission, party walls and building regulations, explained for people who own a house in London." image={posts[0]?.data.cover} hidden={posts.length === 0}>
+<Base title="Blog: before you start | OB Solutions" description="Old paint, listed houses and building regulations, explained for people who own an old house in London." image={posts[0]?.data.cover} hidden={posts.length === 0}>
   <Brand />
   <div class="magazine" data-wall>
-    <header>
-      <h1>Before you build</h1>
+    <header class="head">
+      <h1>Before you start</h1>
       <Filter label="Subject" kinds={categories.map((name) => [name, name])} />
     </header>
-    <ul>
+    <ul class="hang">
       {posts.map(({ id, data }, i) => (
-        <li class="post" data-slot={postSlot(i)} data-of={data.category}>
+        <li class="hung" data-slot={slots[i]} data-of={data.category} data-landscape={String(landscape[i])}>
           <a href={`/blog/${id}`}>
-            <span class="photo"><Image src={data.cover} alt="" widths={[600, 1000, 1600, 2000]} sizes={i ? '(max-width: 700px) 60vw, 34vw' : '100vw'} quality={74} loading={i ? 'lazy' : 'eager'} /></span>
-            <span class="post-text">
+            <span class="photo"><Image src={data.cover} alt="" widths={[600, 1000, 1600, 2000]} sizes={slotSizes(slots[i]!)} quality={74} loading={i ? 'lazy' : 'eager'} /></span>
+            <span class="caption">
               <span class="name">{data.title}</span>
               <span class="post-summary">{data.summary}</span>
-              <span class="post-kind">{data.category} {data.draft && <Tag>Draft</Tag>}</span>
+              <span class="facts">{data.category} {data.draft && <Tag>Draft</Tag>}</span>
             </span>
           </a>
         </li>

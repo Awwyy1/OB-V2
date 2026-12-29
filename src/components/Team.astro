@@ -5,7 +5,7 @@ import Terrace from './Terrace.astro';
 const people = (await getTeam()).slice(0, 3);
 ---
 {people.length > 0 && <section class="team" id="team" aria-labelledby="team-title">
-  <div class="team-head">
+  <div class="head">
     <h2 id="team-title"><a href="/team">Our team</a></h2>
     <p>The people you will meet at your own front door.</p>
   </div>

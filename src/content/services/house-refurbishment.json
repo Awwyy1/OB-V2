@@ -1,10 +1,10 @@
 {
-  "order": 3,
+  "order": 1,
   "name": "Full house refurbishment",
   "job": "Full refurbishment",
   "photo": "../../assets/stock/service-refurbishment.jpg",
   "alt": "Pale painted staircase and an open door leading to a green room",
-  "intro": "A full refurbishment takes a house back to what is sound and builds up from there. Most of the work ends up behind the plaster, which is why the order matters so much.",
+  "intro": "We take an old house back to what is sound and build up again from there. Most of the work ends up behind the plaster, which is why the order matters so much.",
   "questions": [
     {
       "question": "What stays?",

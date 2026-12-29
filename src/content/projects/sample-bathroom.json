@@ -1,20 +1,20 @@
 {
   "sample": true,
-  "order": 3,
-  "title": "Sample loft",
-  "service": "loft-conversions",
+  "order": 2,
+  "title": "Sample bathroom",
+  "service": "kitchens-bathrooms",
   "house": "",
   "area": "",
   "year": null,
   "story": "This is sample text. The real story will say what the house needed, what we changed and what was hard to get right.\n\nIt stays this short: a few plain sentences, next to photographs large enough to show the work.",
   "photos": [
     {
-      "src": "../../assets/sample/loft-1.jpg",
-      "alt": "Sunlight through a rooflight onto a sloping ceiling"
+      "src": "../../assets/sample/bathroom-1.jpg",
+      "alt": "White bath on black and white tiles beside a dark wooden floor"
     },
     {
-      "src": "../../assets/sample/loft-2.jpg",
-      "alt": "White banister at the top of a staircase"
+      "src": "../../assets/sample/bathroom-2.jpg",
+      "alt": "White bath against a veined marble wall"
     }
   ]
 }

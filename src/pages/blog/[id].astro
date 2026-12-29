@@ -43,7 +43,7 @@ const article = {
       <h1>{data.title}</h1>
       <p class="article-summary">{data.summary}</p>
     </header>
-    <div class="article-cover"><Image src={data.cover} alt={data.alt} widths={[800, 1300, 2000]} sizes="100vw" quality={76} loading="eager" fetchpriority="high" /></div>
+    <div class="article-cover"><Image src={data.cover} alt={data.alt} widths={[600, 900, 1300, 2000]} sizes="94vw" quality={76} loading="eager" fetchpriority="high" /></div>
     {data.measures.length > 0 && (
       <ul class="measures">{data.measures.map(({ figure, text }) => <li><strong>{figure}</strong> {text}</li>)}</ul>
     )}
@@ -51,13 +51,13 @@ const article = {
     <footer class="sources">
       {data.sources.length > 0 && <h2>Sources</h2>}
       {data.sources.length > 0 && <ul>{data.sources.map(({ title, url }) => <li><a href={url}>{title}</a>, {new URL(url).hostname.replace('www.', '').replace(/^gov\.uk$/, 'GOV.UK')}</li>)}</ul>}
-      <p>Checked on <time datetime={iso}>{day}</time>. This is general information and not advice about your own house. Rules change, so check with your council before you build.</p>
+      <p>Checked on <time datetime={iso}>{day}</time>. This is general information and not advice about your own house. Rules change, so check with your council before work starts.</p>
     </footer>
   </article>
   {next && (
     <a class="next" href={`/blog/${next.id}`}>
       <span class="caption"><span>Read next</span><span class="name">{next.data.title}</span>{next.data.draft && <Tag>Draft</Tag>}</span>
-      <span class="photo"><Image src={next.data.cover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 700px) 80vw, 42vw" quality={74} /></span>
+      <span class="photo"><Image src={next.data.cover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 700px) 90vw, 47vw" quality={74} /></span>
     </a>
   )}
   <Close slot="after" line="Ask us about your own house." photo={door} />

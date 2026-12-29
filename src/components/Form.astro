@@ -4,7 +4,7 @@ import { formConnected } from '../lib/launch-guard.mjs';
 <form class="form" method="post" action="/api/contact" enctype="multipart/form-data" novalidate data-form data-connected={String(formConnected)}>
   <p class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required /><span class="error" id="name-error"></span></p>
   <p class="field"><label for="reply">Phone or email</label><input id="reply" name="reply" maxlength="200" autocapitalize="none" spellcheck="false" required /><span class="error" id="reply-error"></span></p>
-  <p class="field"><label for="message">What would you like to build or change?</label><textarea id="message" name="message" rows="2" maxlength="4000" required></textarea><span class="error" id="message-error"></span></p>
+  <p class="field"><label for="message">What would you like to change?</label><textarea id="message" name="message" rows="2" maxlength="4000" required></textarea><span class="error" id="message-error"></span></p>
   <div class="field file" data-panes>
     <label for="photos">Show us the rooms, if you like. Up to six photos.</label>
     <input id="photos" name="photos" type="file" accept="image/*" multiple />

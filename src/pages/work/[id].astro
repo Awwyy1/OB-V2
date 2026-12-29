@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
 import Brand from '../../components/Brand.astro';
 import Tag from '../../components/Tag.astro';
+import { arrange, slotSizes } from '../../lib/wall';
 import { getProjects, paragraphs, type Project } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -14,6 +15,7 @@ export async function getStaticPaths() {
 interface Props { project: Project; next: Project }
 const { project: { id, data, job }, next } = Astro.props;
 const [first, ...photos] = data.photos;
+const slots = arrange(photos.map(({ src }) => src.width > src.height));
 const facts = [['Job', job], ['House', data.house], ['Area', data.area], ['Year', data.year]].filter(([, value]) => value);
 ---
 <Base title={`${data.title} | OB Solutions`} description={`${[job, data.area && `in ${data.area}`].filter(Boolean).join(' ')} by OB Solutions, a construction company in London.`} image={first!.src}>
@@ -27,13 +29,13 @@ const facts = [['Job', job], ['House', data.house], ['Area', data.area], ['Year'
       <dl>{facts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
       <div class="story">{data.sample && <p><Tag>Sample</Tag></p>}{paragraphs(data.story).map((text) => <p>{text}</p>)}<p><a class="plain" href="/work" data-back>Back to our work</a></p></div>
     </div>
-    <div class="project-photos">
-      {photos.map(({ src, alt }) => <Image src={src} alt={alt} widths={[600, 1000, 1600]} sizes="(max-width: 700px) 100vw, 60vw" quality={74} />)}
-    </div>
+    {photos.length > 0 && <ul class="hang">
+      {photos.map(({ src, alt }, i) => <li class="hung" data-slot={slots[i]}><span class="photo"><Image src={src} alt={alt} widths={[600, 1000, 1600, 2400]} sizes={slotSizes(slots[i]!)} quality={74} /></span></li>)}
+    </ul>}
   </article>
   {next.id !== id && <a class="next" href={`/work/${next.id}`}>
     <span class="caption"><span>Next project</span><span class="name">{next.data.title}</span>{next.data.sample && <Tag>Sample</Tag>}</span>
-    <span class="photo" data-photo={next.id}><Image src={next.data.photos[0]!.src} alt={next.data.photos[0]!.alt} widths={[480, 800, 1200]} sizes="(max-width: 700px) 80vw, 42vw" quality={74} /></span>
+    <span class="photo" data-photo={next.id}><Image src={next.data.photos[0]!.src} alt={next.data.photos[0]!.alt} widths={[480, 800, 1200]} sizes="(max-width: 700px) 90vw, 47vw" quality={74} /></span>
   </a>}
   <Contact slot="after" />
 </Base>

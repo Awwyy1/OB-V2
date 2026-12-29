@@ -1,0 +1,23 @@
+{
+  "order": 3,
+  "name": "Plastering and decorating",
+  "job": "Plastering and decorating",
+  "photo": "../../assets/stock/service-plastering.jpg",
+  "alt": "Empty white room with a bay window, plaster cornices and a herringbone floor",
+  "intro": "Paint shows everything underneath it. Most of the job is what comes before the first coat: sound plaster, filled cracks, dry walls and clean edges.",
+  "questions": [
+    {
+      "question": "Repair or replaster?",
+      "answer": "Old plaster that is still firm can often be patched and skimmed. Where it sounds hollow or moves under your hand, that part usually has to come off."
+    },
+    {
+      "question": "What is on the walls now?",
+      "answer": "A house built before 1970 may have lead paint under the newer layers. Find out before anyone sands it."
+    },
+    {
+      "question": "Is there time to dry?",
+      "answer": "New plaster has to dry before it is painted. How long that takes depends on its thickness, the room and the weather, so leave space for it in the plan."
+    }
+  ],
+  "article": "old-lead-paint"
+}

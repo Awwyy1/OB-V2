@@ -1,22 +1,22 @@
 {
-  "order": 4,
+  "order": 2,
   "name": "Kitchens and bathrooms",
   "job": "Kitchen and bathroom",
   "photo": "../../assets/stock/service-kitchens-bathrooms.jpg",
   "alt": "White bath against marble in a corner with shuttered windows",
-  "intro": "These are the two rooms where every trade meets in a few square metres. Good ones are decided on paper: every pipe, socket and tile joint has its place before work begins.",
+  "intro": "Plumbing, tiling, plaster and joinery all meet here in a few square metres. We decide it on paper first: every pipe, socket and tile joint has its place before work begins.",
   "questions": [
     {
       "question": "Are you moving the water?",
       "answer": "Keeping the sink, bath and toilet near the existing pipes is simpler. Moving them is possible, but floors have to be opened and the waste needs a fall."
     },
     {
-      "question": "Where does the steam go?",
-      "answer": "Plan extraction at the start, with the route to the outside wall, and not after the ceiling is closed."
+      "question": "Where does the first tile go?",
+      "answer": "The first tile decides where all the cut ones end up. Start from the line you see as you walk in, and check it against walls that may not be straight."
     },
     {
-      "question": "What arrives first?",
-      "answer": "Stone, tiles and cabinets can take weeks to come. Choosing them early keeps the room from standing half finished."
+      "question": "Where does the steam go?",
+      "answer": "Plan extraction at the start, with the route to the outside wall, and not after the ceiling is closed."
     }
   ],
   "article": "building-regulations"

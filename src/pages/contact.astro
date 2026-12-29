@@ -5,13 +5,13 @@ import Brand from '../components/Brand.astro';
 import Direct from '../components/Direct.astro';
 import Footer from '../components/Footer.astro';
 import Form from '../components/Form.astro';
-import door from '../assets/stock/menu-work.jpg';
+import door from '../assets/stock/contact-door.jpg';
 import { site } from '../lib/site';
 ---
 <Base title="Contact | OB Solutions" description="Tell OB Solutions about your house in London. Send a message with photos." image={door}>
   <Brand />
   <section class="knock">
-    <div class="knock-door"><Image src={door} alt="A tiled path between olive trees that leads to a dark front door" widths={[600, 900, 1400]} sizes="(max-width: 700px) 62vw, 33vw" quality={76} loading="eager" fetchpriority="high" /></div>
+    <div class="knock-door"><Image src={door} alt="A tiled path between olive trees that leads to a dark front door" widths={[600, 900, 1400]} sizes="(max-width: 700px) 100vw, 50vw" quality={76} loading="eager" fetchpriority="high" /></div>
     <div class="knock-text">
       <h1>Tell us about your house.</h1>
       <Direct />

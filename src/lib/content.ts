@@ -35,7 +35,7 @@ export const menu = [
   { label: 'Contact', id: 'contact' },
 ].filter(({ id }) => !emptyPages.includes(id));
 
-/** The window opens before the last word: "Loft [window] conversions". */
+/** The window opens before the last word: "Carpentry and [window] joinery". */
 export function splitName(name: string): [string, string] {
   const at = name.lastIndexOf(' ');
   return at < 0 ? [name, ''] : [name.slice(0, at), name.slice(at + 1)];

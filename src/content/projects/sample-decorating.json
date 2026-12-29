@@ -1,0 +1,20 @@
+{
+  "sample": true,
+  "order": 3,
+  "title": "Sample decorating",
+  "service": "plastering-decorating",
+  "house": "",
+  "area": "",
+  "year": null,
+  "story": "This is sample text. The real story will say what the house needed, what we changed and what was hard to get right.\n\nIt stays this short: a few plain sentences, next to photographs large enough to show the work.",
+  "photos": [
+    {
+      "src": "../../assets/sample/decorating-1.jpg",
+      "alt": "Blue wall above pale timber panelling beside a staircase"
+    },
+    {
+      "src": "../../assets/sample/decorating-2.jpg",
+      "alt": "White room with a plaster ceiling rose and a carved fireplace"
+    }
+  ]
+}

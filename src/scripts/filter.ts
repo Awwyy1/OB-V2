@@ -1,4 +1,4 @@
-import { arrange, postSlot } from '../lib/wall';
+import { arrange, slotSizes, type Slot } from '../lib/wall';
 import { EASE, canMove, onPage } from './motion';
 
 const KEY = 'show';
@@ -15,13 +15,11 @@ export function applyFilter(doc: Document, query: URLSearchParams) {
   const items = [...wall.querySelectorAll<HTMLElement>('[data-of]')];
   for (const item of items) item.hidden = Boolean(kind) && item.dataset.of !== kind;
   const shown = items.filter((item) => !item.hidden);
-  const photos = shown.every((item) => item.dataset.landscape);
-  const slots = photos ? arrange(shown.map((item) => item.dataset.landscape === 'true')) : shown.map((_, i) => postSlot(i));
+  const slots: Slot[] = arrange(shown.map((item) => item.dataset.landscape === 'true'));
   shown.forEach((item, i) => {
     item.dataset.slot = slots[i];
-    if (slots[i] === 'wide' || slots[i] === 'lead') item.querySelector('img')?.setAttribute('sizes', '100vw');
+    item.querySelector('img')?.setAttribute('sizes', slotSizes(slots[i]!));
   });
-  wall.dataset.first = slots[0] ?? '';
   return shown.length;
 }
 

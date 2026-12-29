@@ -1,6 +1,6 @@
 {
   "sample": true,
-  "order": 2,
+  "order": 4,
   "title": "Sample kitchen",
   "service": "kitchens-bathrooms",
   "house": "",
@@ -14,10 +14,6 @@
     },
     {
       "src": "../../assets/sample/kitchen-2.jpg",
-      "alt": "White bath against a veined marble wall"
-    },
-    {
-      "src": "../../assets/sample/kitchen-3.jpg",
       "alt": "Pale stone kitchen island in a white room"
     }
   ]

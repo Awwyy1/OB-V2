@@ -5,12 +5,12 @@ import { getServices, splitName } from '../lib/content';
 const services = (await getServices()).map((service) => ({ ...service, name: splitName(service.data.name) }));
 ---
 <section class="services" id="services" aria-labelledby="services-title">
-  <h2 id="services-title">What we build</h2>
+  <h2 id="services-title">What we do</h2>
   <ul>
     {services.map(({ id, data, name }) => (
       <li data-service>
         <a class="service-name" href={`/services/${id}`}><span>{name[0]}</span>{name[1] && ' '}{name[1] && <span class="second">{name[1]}</span>}</a>
-        <span class="service-window"><Image src={data.photo} alt="" width={1200} height={800} fit="cover" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 300px" quality={72} /></span>
+        <span class="service-window"><Image src={data.photo} alt="" width={1200} height={1200} fit="cover" widths={[360, 480, 800, 1200]} sizes="(max-width: 700px) 44vw, 300px" quality={72} /></span>
       </li>
     ))}
   </ul>

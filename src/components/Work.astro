@@ -1,28 +1,16 @@
 ---
-import { Image } from 'astro:assets';
 import { getProjects } from '../lib/content';
-import Tag from './Tag.astro';
+import { arrange } from '../lib/wall';
+import Job from './Job.astro';
 
-const projects = (await getProjects()).slice(0, 4);
+const projects = (await getProjects()).slice(0, 3);
+const slots = arrange(projects.map(({ data }) => data.photos[0]!.src.width > data.photos[0]!.src.height));
 ---
 <section class="work" id="work" aria-label="Our work">
-  <div class="work-head">
-    <h2>The best extension looks as if the house always had it.</h2>
-    <p>OB Solutions is a construction company in London. We work on houses: extensions, loft conversions, full refurbishments, kitchens and bathrooms.</p>
+  <div class="head">
+    <h2><span>The front of the house stays.</span> <span>We work behind it.</span></h2>
+    <p>OB Solutions is a construction company in London. We refurbish period houses: plaster, paint, joinery, kitchens, bathrooms, tiling and plumbing.</p>
   </div>
-  {projects.map(({ id, data, job }, i) => (
-    <article class={`job job-${(i % 4) + 1}`}>
-      <a href={`/work/${id}`}>
-        <span class="photo" data-photo={id}>
-          <Image src={data.photos[0]!.src} alt={data.photos[0]!.alt} widths={[480, 800, 1200, 1800]} sizes={i % 4 === 1 ? '(max-width: 700px) 100vw, 67vw' : '(max-width: 700px) 80vw, 50vw'} quality={74} />
-        </span>
-        <span class="caption">
-          <span class="name">{data.title}</span>
-          <span>{job}{data.area && `, ${data.area}`}</span>
-          {data.sample && <Tag>Sample</Tag>}
-        </span>
-      </a>
-    </article>
-  ))}
+  {projects.length > 0 && <ul class="hang">{projects.map((project, i) => <Job project={project} slot={slots[i]!} />)}</ul>}
   {projects.length > 0 && <p class="work-all"><a href="/work">All our work</a></p>}
 </section>

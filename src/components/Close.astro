@@ -8,7 +8,7 @@ interface Props { line: string; photo: ImageMetadata }
 const { line, photo } = Astro.props;
 ---
 <aside class="close" aria-label="Contact">
-  <div class="close-photo"><Image src={photo} alt="" widths={[600, 900, 1400]} sizes="(max-width: 700px) 62vw, 33vw" quality={74} /></div>
+  <div class="close-photo"><Image src={photo} alt="" widths={[600, 900, 1400, 1800]} sizes="(max-width: 700px) 90vw, 50vw" quality={74} /></div>
   <div class="close-text">
     <p class="close-line">{line}</p>
     <Direct />

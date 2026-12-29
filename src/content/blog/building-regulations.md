@@ -24,11 +24,11 @@ sources:
     url: https://www.gov.uk/building-regulations-approval/use-a-competent-person-scheme
 ---
 
-Planning permission is about what you build and how it affects the street. Building regulations are about whether it stands up, stays warm and is safe to live in. They are [separate approvals](https://www.gov.uk/building-regulations-approval), and you may need both.
+Planning permission is about how a change affects the street and the neighbours. Building regulations are about whether it stands up, stays warm and is safe to live in. They are [separate approvals](https://www.gov.uk/building-regulations-approval), and you may need both.
 
 ## What needs approval
 
-The regulations cover building and extending. They also reach into a lot of work inside an existing house. GOV.UK lists these among others:
+The regulations reach into a lot of work inside an existing house. GOV.UK lists these among others:
 
 - installing a bathroom that involves plumbing
 - changing electrics near a bath or shower
@@ -50,7 +50,7 @@ Blocks of flats at least 18 metres or 7 storeys high follow different rules, wit
 
 There are two main [ways to apply](https://www.gov.uk/building-regulations-approval/how-to-apply).
 
-**Full plans** is the more thorough one. The drawings are checked before work begins, and you can expect a decision within 5 weeks, or two months with your consent. For an extension or a loft it means that questions are settled on paper.
+**Full plans** is the more thorough one. The drawings are checked before work begins, and you can expect a decision within 5 weeks, or two months with your consent. For a large refurbishment it means that questions are settled on paper.
 
 **A building notice** is for smaller projects. Work can start two days after it is submitted, but you do not get the formal approval that comes with full plans.
 

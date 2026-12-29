@@ -11,7 +11,7 @@ const people = await getTeam();
 <Base title="Our team | OB Solutions" description="The people behind OB Solutions, a construction company in London." image={people[0]?.data.portrait} hidden={people.length === 0}>
   <Brand />
   <div class="people">
-    <header><h1>Our team</h1><p>The people you will meet at your own front door.</p></header>
+    <header class="head"><h1>Our team</h1><p>The people you will meet at your own front door.</p></header>
     <Terrace people={people} full />
     {people.length === 0 && <p class="nothing">There is nothing here yet.</p>}
   </div>

@@ -13,7 +13,7 @@ if (!to) throw new Error('Name the output folder.');
 const about =
   'Preview of a building company website, led by film and photography: home, our work, services, team, blog and contact. Deep red and white, large serif headings, a full-screen menu. Projects and team are marked as samples, articles as drafts.';
 
-// "/services/loft-conversions" becomes "services-loft-conversions.html".
+// "/services/carpentry-joinery" becomes "services-carpentry-joinery.html".
 const flat = (path) => `${path.replace(/^\/|\/$/g, '').replaceAll('/', '-') || 'index'}.html`;
 
 const relative = (text) =>
